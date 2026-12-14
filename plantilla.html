@@ -68,7 +68,8 @@ header nav a:not([aria-current]):hover{background:var(--soft)}
 .datehead p{margin:.4em 0 0;color:var(--mut)}
 .datehead p b{color:var(--acc)}
 .heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
-.hcard{background:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1px solid var(--line)}
+.hcard{background:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1px solid var(--line);overflow:hidden}
+.hcard .ph{margin:-22px -22px 6px;width:calc(100% + 44px);max-width:none;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--soft)}
 .hcard:first-child{background:var(--uco);color:#fff;border-color:var(--uco)}.hcard:first-child h2,aside .box.dark h3,aside .box.dark b{color:#fff}
 .hcard h2{font-size:clamp(20px,2.4vw,26px);font-weight:700}
 .hcard p{margin:0;font-size:15px;opacity:.85}
@@ -79,6 +80,9 @@ header nav a:not([aria-current]):hover{background:var(--soft)}
 .grp{margin-bottom:34px}
 .grp>h2{font-size:22px;font-weight:700;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:6px}
 .grp>h2 span{font-size:14px;font-weight:600;color:var(--mut)}
+.it .th{grid-row:1/3;width:96px;height:64px;object-fit:cover;border-radius:6px;background:var(--soft)}
+.it.wi{grid-template-columns:96px minmax(0,1fr) auto}.it.wi .m{grid-column:2}.it.wi .side{grid-column:3}
+@media(max-width:600px){.it .th{width:72px;height:48px}.it.wi{grid-template-columns:72px minmax(0,1fr)}.it.wi .side{grid-column:2;grid-row:auto;text-align:left}}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .it:hover .t{text-decoration:underline}
 .it .t{font-weight:600;font-size:16px}
@@ -203,6 +207,7 @@ const key=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
 const now=new Date(),TODAY=key(now);
 const fmt=d=>`${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`;
 const hm=d=>`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+const img=(p,big)=>p?U+'media/'+(big?p.replace(/_S\.jpg$/,'_L.jpg'):p):'';
 const link=u=>u.startsWith('a')?`${U}index.php?option=com_acymailing&ctrl=url&subid=&urlid=${u.slice(1).split('.')[0]}&mailid=${u.split('.')[1]}`:U+u;
 const clean=t=>{for(let k=0;k<3;k++){const m=t.match(/^(.{0,42}?)\s[-–]\s(.+)$/);if(m&&/\d/.test(m[1])&&!/[a-záéíóú]/i.test(m[1].replace(/del|hasta|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|\by\b|h\b/gi,'')))t=m[2];else break}return t};
 const y4=y=>y?(y.length==2?2000+ +y:+y):0;
@@ -257,7 +262,7 @@ function chips(){
 function itemRow(it,D){
  const isNew=it.f==D,dl=it.dl;
  const side=dl?`<span class="dl">Cierra ${fmt(dl)}</span>`:'';
- return`<a class="it" href="${esc(link(it.u))}" target="_blank" rel="noopener"><span class="t">${esc(it.t)}</span><span class="m">${isNew?'<span class="tag">Nuevo</span>':`<span class="tag old">Desde el ${fmt(pd(it.f))}</span>`}<span>${esc(S[it.s])}</span></span>${side?`<span class="side">${side}</span>`:''}</a>`;
+ return`<a class="it${it.im?' wi':''}" href="${esc(link(it.u))}" target="_blank" rel="noopener">${it.im?`<img class="th" src="${esc(img(it.im))}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="t">${esc(it.t)}</span><span class="m">${isNew?'<span class="tag">Nuevo</span>':`<span class="tag old">Desde el ${fmt(pd(it.f))}</span>`}<span>${esc(S[it.s])}</span></span>${side?`<span class="side">${side}</span>`:''}</a>`;
 }
 function rBol(){
  const D=state.day,dd=pd(D);
@@ -279,7 +284,7 @@ function rBol(){
  <section class="lead"><div class="wrap">
   <div class="datehead"><h1>${DIA[dd.getDay()][0].toUpperCase()+DIA[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]}</h1>
   <p><b>${nNew} novedades</b> en este boletín · ${inB.length-nNew} avisos que se repiten de días anteriores · <a href="${U}boletines" target="_blank" rel="noopener">ver el original</a></p></div>
-  ${heads.length?`<div class="heads">${heads.map(h=>`<a class="hcard" href="${esc(link(h.u))}" target="_blank" rel="noopener"><h2>${esc(h.t)}</h2><p>${esc(h.d)}</p><span class="more">Leer la noticia →</span></a>`).join('')}</div>`:''}
+  ${heads.length?`<div class="heads">${heads.map(h=>`<a class="hcard" href="${esc(link(h.u))}" target="_blank" rel="noopener">${h.im?`<img class="ph" src="${esc(img(h.im,1))}" alt="" loading="lazy" onerror="this.remove()">`:''}<h2>${esc(h.t)}</h2><p>${esc(h.d)}</p><span class="more">Leer la noticia →</span></a>`).join('')}</div>`:''}
  </div></section>
  <div class="wrap cols"><div>${grp}</div>
  <aside>
@@ -366,7 +371,7 @@ document.addEventListener('keydown',e=>{if(view()!='agenda'||e.target.matches('i
 Promise.all([fetch('boletines.json').then(r=>r.json()),fetch('eventos.json').then(r=>r.json())]).then(([bj,ej])=>{
  if(bj.actualizado){const a=new Date(bj.actualizado);$('#act').textContent=`Se actualiza cada día. Última actualización: ${a.getDate()} de ${MES[a.getMonth()]} de ${a.getFullYear()}, ${hm(a)}.`}
  B=bj.b.map(x=>({d:x.split(':')[0],id:x.split(':')[1]}));S=bj.secs;CATS=ej.cats;
- I=bj.i.map(([s,t,u,f,l,d])=>({s,t,u,f,l,d}));
+ I=bj.i.map(([s,t,u,f,l,d,im])=>({s,t,u,f,l,d,im}));
  I.forEach(i=>{i.dl=i.s==2?null:deadline(i.t,pd(i.f))});
  EV=prepEvents(ej.ev);
  state.day=B[0].d;$('#onlynew').checked=state.onlyNew;

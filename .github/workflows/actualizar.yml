@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "10 6-14 * * *"
   workflow_dispatch:         # botón «Run workflow» para actualizar a mano
+    inputs:
+      rehacer:
+        description: "Volver a leer los boletines de las últimas semanas (tras cambiar el lector)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore: ["data/**", "README.md"]
@@ -42,7 +47,9 @@ jobs:
         run: |
           case "${{ github.event_name }}" in
             schedule)          python boletines_uco.py ;;
-            workflow_dispatch) python boletines_uco.py --forzar ;;
+            workflow_dispatch)
+              if [ "${{ inputs.rehacer }}" = "true" ]; then python boletines_uco.py --forzar --rehacer --paginas 2
+              else python boletines_uco.py --forzar; fi ;;
             *)                 python boletines_uco.py --sin-red ;;   # cambio en el código
           esac
 

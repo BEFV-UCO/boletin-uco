@@ -145,6 +145,7 @@ class LectorBoletin(HTMLParser):
         self._desc: list[str] | None = None     # entradilla de una noticia destacada
         self._desc_nivel = 0
         self._ultimo_destacado: dict | None = None
+        self._img: str | None = None            # imagen de la celda actual
 
     def _dentro(self, cls: str) -> bool:
         return any(cls in c for _, c in self._pila)
@@ -156,6 +157,10 @@ class LectorBoletin(HTMLParser):
             self._pila.append((tag, cls))
         if self.fin:
             return
+        if tag == "td":
+            self._img = None
+        elif tag == "img" and a.get("src") and ("/k2/items/" in a["src"] or "/com_acymailing/resized/" in a["src"]):
+            self._img = a["src"]
         if tag in ("h2", "h3") and "acymailing_title" not in cls and self._a is None \
                 and not self._dentro("catItemTitle"):
             self._cab, self._cab_tag = [], tag
@@ -186,6 +191,9 @@ class LectorBoletin(HTMLParser):
             t = " ".join("".join(enlace["txt"]).split()).lstrip("» ").strip()
             if self.apartado and len(t) >= 12 and not NO_ITEM.match(t):
                 it = {"apartado": self.apartado, "titulo": t, "url": enlace["href"]}
+                if self._img:
+                    it["imagen"] = self._img
+                    self._img = None
                 self.items.append(it)
                 self._ultimo_destacado = it if enlace["destacado"] else None
         elif tag == "div" and self._desc is not None and len(self._pila) < self._desc_nivel:
@@ -270,9 +278,13 @@ def fecha_ev(s: str) -> dt.date:
 
 
 # ------------------------------------------------------------------ actualización
-def guardar_boletin(b: dict, html_boletin: str) -> bool:
+_leidos_ahora: set[int] = set()   # boletines ya leídos en esta ejecución
+
+
+def guardar_boletin(b: dict, html_boletin: str, rehacer: bool = False) -> bool:
+    _leidos_ahora.add(b["id"])
     destino = DIR_BOLETINES / f"{b['fecha']}_{b['id']}.json"
-    if destino.exists():
+    if destino.exists() and not rehacer:
         return False
     items = leer_boletin(html_boletin)
     if not items:
@@ -288,28 +300,28 @@ def ya_guardados() -> set[int]:
     return {int(f.stem.split("_")[1]) for f in DIR_BOLETINES.glob("*_*.json")}
 
 
-def boletines_rss() -> int:
+def boletines_rss(rehacer: bool = False) -> int:
     """Lee el RSS (20 últimos boletines completos) y guarda los que falten."""
     DIR_BOLETINES.mkdir(parents=True, exist_ok=True)
     lista = leer_rss(descargar(URL_RSS))
     if not lista:
         raise RuntimeError("El RSS no trae ningún boletín: ¿ha cambiado la página?")
-    guardados = ya_guardados()
-    return sum(guardar_boletin(b, b["html"]) for b in lista if b["id"] not in guardados)
+    guardados = set() if rehacer else ya_guardados()
+    return sum(guardar_boletin(b, b["html"], rehacer) for b in lista if b["id"] not in guardados)
 
 
-def boletines_archivo(paginas: int) -> int:
+def boletines_archivo(paginas: int, rehacer: bool = False) -> int:
     """Recupera boletines antiguos del archivo, uno a uno (solo para cargas iniciales)."""
     DIR_BOLETINES.mkdir(parents=True, exist_ok=True)
-    nuevos, guardados = 0, ya_guardados()
+    nuevos, guardados = 0, (set() if rehacer else ya_guardados()) | _leidos_ahora
     for p in range(paginas):
         url = URL_ARCHIVO + (f"?limitstart={20 * p}" if p else "")
         lista = leer_archivo(descargar(url))
         if not lista:
             raise RuntimeError("No se encontró ningún boletín en el archivo: ¿ha cambiado la página?")
         for b in lista:
-            if b["id"] not in guardados:
-                nuevos += guardar_boletin(b, descargar(b["url"]))
+            if b["id"] not in guardados and b["id"] not in _leidos_ahora:
+                nuevos += guardar_boletin(b, descargar(b["url"]), rehacer)
     return nuevos
 
 
@@ -368,8 +380,10 @@ def generar_web(ref: dt.date) -> None:
             clave = (it["apartado"], it["titulo"])
             if clave not in items:
                 fila = [secs.index(it["apartado"]), it["titulo"], corto(it["url"]), d, d]
-                if it.get("entradilla"):
-                    fila.append(it["entradilla"])
+                if it.get("entradilla") or it.get("imagen"):
+                    fila.append(it.get("entradilla", ""))
+                if it.get("imagen"):
+                    fila.append(it["imagen"].replace(BASE + "media/", ""))
                 items[clave] = fila
             items[clave][3] = d               # primera aparición (la más antigua)
     # El orden de apartados de la plantilla espera estos índices fijos:
@@ -425,6 +439,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--forzar", action="store_true", help="actualizar agenda y web aunque no haya boletín nuevo")
     ap.add_argument("--paginas", type=int, default=0, help="recuperar boletines antiguos del archivo")
+    ap.add_argument("--rehacer", action="store_true", help="volver a leer los boletines ya guardados (con --paginas)")
     ap.add_argument("--sin-red", action="store_true", help="no descargar nada; solo generar la web")
     args = ap.parse_args(argv)
     ahora = dt.datetime.now()
@@ -443,10 +458,10 @@ def main(argv=None) -> int:
         print("Ya está el boletín de hoy: no se consulta el RSS.")
     else:
         print("Boletines (RSS):")
-        nuevos += boletines_rss()
+        nuevos += boletines_rss(args.rehacer)
     if args.paginas or primera_vez:
         print("Boletines (archivo):")
-        nuevos += boletines_archivo(max(args.paginas, 2))
+        nuevos += boletines_archivo(max(args.paginas, 2), args.rehacer)
     print(f"  {nuevos} boletines nuevos")
 
     agenda_hoy = estado.get("agenda") == ref.isoformat()

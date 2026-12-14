@@ -41,6 +41,10 @@ class Pruebas(unittest.TestCase):
         self.assertFalse(any("Gerencia" in t or "Lea nuestras" in t for t in tit))  # comentarios y pie
         self.assertNotIn("UCOcultura", aps)
         self.assertEqual(len(items), 8)
+        self.assertTrue(items[0]["imagen"].endswith("f621153a613ee9c28835f9331889e147_S.jpg"))
+        self.assertTrue(items[1]["imagen"].endswith("16cc1a4c3d307092147b2220cbd024cd_S.jpg"))
+        self.assertIn("thumb150x150", items[2]["imagen"])
+        self.assertFalse(any("imagen" in i for i in items[3:]))      # agenda y avisos sin imagen
 
     def test_rss(self):
         cuerpo = (AQUI / "ejemplo_boletin.html").read_text("utf-8")
