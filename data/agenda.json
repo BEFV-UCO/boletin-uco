@@ -1,0 +1,982 @@
+{
+ "18969": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261214",
+  "inicio": "20261213",
+  "lugar": "",
+  "titulo": "30/10 - 13/12/26 - Programa cultural AETERNITAS (marzo - diciembre 2026)"
+ },
+ "19309": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270406",
+  "inicio": "20261216T100000",
+  "lugar": "",
+  "titulo": "18/01-05/04/27 - FUNDECOR: Curso semipresencial: Técnico en implantación de sistemas de producción sin residuos.. Preinscripción disponible"
+ },
+ "19440": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261121",
+  "inicio": "20261118T080000",
+  "lugar": "Facultad de Ciencias del Trabajo de la Universidad de Córdoba (C/ Adarve, 30)",
+  "titulo": "18 - 20/11/26 - Jornadas internacionales “Bajo la Mirada de Moneta: Historias, Ecos y Memorias”"
+ },
+ "19538": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261201",
+  "inicio": "20261101T080000",
+  "lugar": "",
+  "titulo": "01 - 30/11/26 - Curso Microcredencial en Turismo responsable, sostenible y con impacto social . Inscripción: 9 - 25 octubre"
+ },
+ "19551": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261108",
+  "inicio": "20261106T160000",
+  "lugar": "Centro Universitario de Desarrollo de Puente Genil",
+  "titulo": "06 - 07/11/26, 16h - Aula de Fotografía de la UCO: Taller teórico - práctico \"Fotografía con móvil\", impartido por Beatriz Acosta"
+ },
+ "19554": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270423T090000",
+  "lugar": "",
+  "titulo": "23/04/27 - III Olimpiada de Ingenierías Industriales"
+ },
+ "19556": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270301",
+  "inicio": "20270201T080000",
+  "lugar": "",
+  "titulo": "Febrero 2027 - II Olimpiada de Ingeniería Informática"
+ },
+ "19565": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261102T180000",
+  "lugar": "Varias localizaciones de la ciudad de Córdoba",
+  "titulo": "30/10 - 02/11/26 - IV Jornadas de Cultura Funeraria en Andalucía"
+ },
+ "19574": {
+  "categoria": "Exposiciones",
+  "fin": "",
+  "inicio": "20261120T090000",
+  "lugar": "Facultad de Filología (Universidad de Santiago de Compostela)",
+  "titulo": "14/10 - 20/11/26 - Exposición itinerante «HOI ENTHEOI. Videojuegos inspirados en el mundo antiguo»"
+ },
+ "19576": {
+  "categoria": "Congresos",
+  "fin": "20261121",
+  "inicio": "20261119T090000",
+  "lugar": "Rectorado de la Universidad de Córdoba (Avda Medina Azahara, 5)",
+  "titulo": "19 - 20/11/26 - VI Congreso Internacional de Gestión Turística del Patrimonio."
+ },
+ "19577": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270209T083000",
+  "lugar": "Salón de Actos del Instituto Maimónides de Investigación Biomédica de Córdoba (IMIBIC)",
+  "titulo": "09/02/27 - ¡NUEVA FECHA! Jornada Científica: “Resistencia a los Antibióticos. Un reto global desde una perspectiva One Health”"
+ },
+ "19578": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261104T190000",
+  "lugar": "Sala Mudéjar del Rectorado de la Universidad de Córdoba (Avda Medina Azahara 5)",
+  "titulo": "04/11/26, 19h - UCCi: Ciclo Mirando al cielo | ‘Eclipse a la vista: claves para disfrutarlo’ con David Galadí"
+ },
+ "19579": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261110T190000",
+  "lugar": "Sala Mudéjar del Rectorado de la Universidad de Córdoba (Avda Medina Azahara 5)",
+  "titulo": "10/11/26 - Ciclo Mirando al cielo | ‘¿No mires arriba? Bulos sobre el eclipse' con Laura García Merino"
+ },
+ "19580": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261118T190000",
+  "lugar": "Palacete Modernista - Fuente Obejuna",
+  "titulo": "18/11/26 - Ciclo Mirando al cielo | ‘Disfrutar del eclipse en el pueblo’. Conversación en Fuente Obejuna"
+ },
+ "19582": {
+  "categoria": "Exposiciones",
+  "fin": "20270101",
+  "inicio": "20261221T090000",
+  "lugar": "Sala de Exposiciones del Centro UCOCultura de la Universidad de Córdoba (Plaza de La Corredera s/n)",
+  "titulo": "21/10 - 31/12/26 - UCOCultura: Obra invitada \"Díptico de los parques\" de la fotógrafa surcoreana AMI cedida de la colección privada de Manuel Marcos"
+ },
+ "19584": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261120",
+  "inicio": "20261015T080000",
+  "lugar": "",
+  "titulo": "15/10 - 19/11/26 - Centro Universitario de Desarrollo Agroalimentario de Los Pedroches: Microcredencial Universitaria en Gestión y Sostenibilidad Económica en las ganaderías"
+ },
+ "19585": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270108",
+  "inicio": "20261126T080000",
+  "lugar": "Centro Universitario de Desarrollo Agroalimentario de Los Pedroches",
+  "titulo": "26/11/26 - 07/01/27 - Centro De Desarrollo Agroalimentario de Los Pedroches: Microcredencial Universitaria de \"Capital Humano, Relaciones Laborales y Prevención de Riesgos en las Ganaderías\""
+ },
+ "19586": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270212",
+  "inicio": "20270109T080000",
+  "lugar": "Centro Universitario de Desarrollo Agroalimentario de Los Pedroches",
+  "titulo": "14/01 - 11/02/27 - Centro Universitario de Desarrollo Agroalimentario de Los Pedroches: Microcredencial Universitaria en «Tecnología y digitalización en las producciones ganaderas»"
+ },
+ "19587": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270312",
+  "inicio": "20270111T080000",
+  "lugar": "Centro Universitario de Desarrollo Agroalimentario de Los Pedroches",
+  "titulo": "18/02 - 11/03/27 - Centro Universitario de Desarrollo Agroalimentario de Los Pedroches: Microcredencial Universitaria en \"Gestión Sanitaria Básica de Ganadería Lechera\""
+ },
+ "19588": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261104T140000",
+  "inicio": "20261104T100000",
+  "lugar": "Parque San Martín de Añora (Córdoba)",
+  "titulo": "04/11/2026 - II Asamblea Campus Territorial de la Universidad de Córdoba"
+ },
+ "19590": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261105T200000",
+  "inicio": "20261105T073000",
+  "lugar": "Villanueva de Córdoba",
+  "titulo": "05/11/26 - IV Experiencia Universitaria: “De la Universidad al mundo del Ibérico”. FERIA DEL JAMÓN."
+ },
+ "19596": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261104T184500",
+  "lugar": "Facultad de Medicina y Enfermería (Avda Menéndez Pidal)",
+  "titulo": "04/11/26 - Conferencia \"Averroes, filósofo y comentador\", Rafael Ramón Guerrero (Universidad Complutense, Madrid)"
+ },
+ "19600": {
+  "categoria": "Congresos",
+  "fin": "20261121",
+  "inicio": "20261119T224500",
+  "lugar": "Aula Magna de la Facultad de Filosofía y Letras de la UCO (Plaza del Cardenal Salazar, 3) y Edif. Pedro López de Alba",
+  "titulo": "19 - 20/11/26 - Congreso \"Hambre, Festín y Gula\" (Córdoba, 19 y 20 noviembre)"
+ },
+ "19602": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261112T184500",
+  "lugar": "Facultad de Medicina y Enfermería (Avda Menéndez Pidal)",
+  "titulo": "12/11/26 - Conferencia \"El averroísmo latino (XIII-XIV)\", impartida por Pedro Mantas España (Universidad de Córdoba)"
+ },
+ "19603": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261118T180000",
+  "lugar": "Facultad de Filosofía y Letras de la Universidad de Córdoba (Plaza Cardenal Salazar)",
+  "titulo": "18/11/26 - Conferencia \"Averroes y los orígenes medievales de la razón moderna\", impartida por José Meirinhos (Universidad de Porto)"
+ },
+ "19604": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261125T180000",
+  "lugar": "Facultad de Medicina y Enfermería (Avda Menéndez Pidal)",
+  "titulo": "25/11/26, 18h - Conferencia \"Humanos sin alma. El averroísmo como herejía en el Renacimiento\" (Universitat Pompeu Fabra)"
+ },
+ "19605": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261209T110000",
+  "lugar": "Aula B13 Aulario Averroes (Campus Universitario de Rabanales, Córdoba)",
+  "titulo": "09/12/26, 11h - Mesa redonda \"Averroes, un antes y un después\""
+ },
+ "19611": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261105T143000",
+  "inicio": "20261105T090000",
+  "lugar": "Salón de Actos del Rectorado",
+  "titulo": "05/11/26 - IV Jornada DIRSE Andalucía: «De la sostenibilidad al valor» Herramientas y alianzas para transformar la empresa"
+ },
+ "19615": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261103T183000",
+  "lugar": "Sede del Decanato Territorial de Andalucía Occidental Avda. de la Buhaira, 15 41018 SEVILLA",
+  "titulo": "03/11/26 - Jornada “Aspectos civiles y fiscales del ius transmissionis tras la STS 2455/2026”(Sevilla)"
+ },
+ "19617": {
+  "categoria": "Exposiciones",
+  "fin": "20261215T130000",
+  "inicio": "20261215T100000",
+  "lugar": "Aulario Campus Universitario de Rabanales (Córdoba)",
+  "titulo": "Hasta 15/12/26 - Aula de la Naturaleza «Nicolay Masyuk» de la Universidad de Córdoba (UCO): Exposición «Parques y Reservas Naturales de Chile», de Francisco Santolalla"
+ },
+ "19621": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261103T190000",
+  "lugar": "Salón de Actos Patio de San Eulogio (C/ Torrijos esq. C/ Amador de los Ríos)",
+  "titulo": "03/11/26 - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”: “A las puertas del Mare Nostrum. Un viaje por los puertos de la Bética y su destino, Roma”, Javier Bermejo Meléndez"
+ },
+ "19622": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261110T190000",
+  "lugar": "Salón de Actos Patio de San Eulogio (C/ Torrijos esq. C/ Amador de los Ríos)",
+  "titulo": "10/11/26 - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”: “La importancia del elemento indígena en la conformación de lo hispanorromano”, Andrés M. Adroher, catedrático de Arqueología de la Universidad de Granada."
+ },
+ "19623": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261117T190000",
+  "lugar": "Salón de Actos Diputación de Córdoba",
+  "titulo": "17/11/26, 19h - Ciclo de confer. paralelo a la muestra “Córdoba romana. La ciudad oculta”: “Arqueología de la conquista romana de Hispania: murallas de piedra/murallas de madera”, Ángel Morillo Cerdán, catedrático de Arqueología de la Univ. Complutense"
+ },
+ "19624": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261124T190000",
+  "lugar": "Salón de Actos de la Diputación Provincial de Córdoba (Palacio de la Merced",
+  "titulo": "24/11/26, 19h - Ciclo de conferencias paralelo a la muestra muestra “Córdoba romana. La ciudad oculta”: \"El corazón cívico de Colonia Patricia Corduba: los foros”, Ana Portillo Gómez, doctora en Arqueología, Universidad de Córdoba"
+ },
+ "19625": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261201T190000",
+  "lugar": "Salón de Actos de la Diputación Provincial de Córdoba (Palacio de la Merced",
+  "titulo": "01/12/26, 19h - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”:“A imagen de Roma: el complejo arquitectónico de carácter colosal de calle Claudio Marcelo con Capitulares”, José Luis Jiménez Salvador"
+ },
+ "19629": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270119T190000",
+  "lugar": "Salón de Actos de la Diputación Provincial de Córdoba (Palacio de la Merced",
+  "titulo": "19/01/26 - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”: “La danza en época romana. Textos, imágenes, pervivencias”, Zoa Alonso Fernández, profesora contratada doctora de la Universidad Autónoma de Madrid"
+ },
+ "19631": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270203T190000",
+  "lugar": "Salón de Actos de la Diputación Provincial de Córdoba (Palacio de la Merced",
+  "titulo": "03/02/27 - Ciclo de conferencias paralelo a la muestra \"Córdoba romana. La ciudad oculta\": Conferencia de clausura “Arqueología y divulgación: en busca de un imaginario común”, Manuel Pimentel Siles, Editorial Almuzara"
+ },
+ "19635": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261209T190000",
+  "lugar": "Salón de Actos de la Diputación de Córdoba",
+  "titulo": "09/12/26, 19h - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”: “Imágenes de orgía y desenfreno del cortejo báquico en los mosaicos de la Baetica. El ejemplo de Corduba Colonia Patricia”"
+ },
+ "19636": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261215T190000",
+  "lugar": "Salón de Actos de la Diputación de Córdoba",
+  "titulo": "15/12/26, 19:00 - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta” \"Entre dioses y demonios. Defixiones y magia negra en Corduba y la Bética romana\""
+ },
+ "19637": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270112T190000",
+  "lugar": "Salón de Actos de la Diputación de Córdoba",
+  "titulo": "12/01/27, 19:00 - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”: \"Vida y muerte de las mujeres en la Hispania romana”"
+ },
+ "19638": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270112T190000",
+  "lugar": "Salón de Actos de la Diputación de Córdoba",
+  "titulo": "19/01/27, 19:00 - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”: “La danza en época romana. Textos, imágenes, pervivencias”"
+ },
+ "19639": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270126T190000",
+  "lugar": "Salón de Actos de la Diputación de Córdoba",
+  "titulo": "26/01/27, 19:00 - Ciclo de conferencias paralelo a la muestra “Córdoba romana. La ciudad oculta”: “Roma sigue entre nosotros… Pervivencias institucionales, jurídicas y culturales de la antigua Roma en nuestros días”"
+ },
+ "19640": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20270203T190000",
+  "lugar": "Salón de Actos de la Diputación de Córdoba",
+  "titulo": "3/02/27, 19:00 - Conferencia “Arqueología y divulgación: en busca de un imaginario común”"
+ },
+ "19642": {
+  "categoria": "Cine",
+  "fin": "",
+  "inicio": "20261103T180000",
+  "lugar": "Filmoteca de Andalucía",
+  "titulo": "03/11/2026, 18:00 - Preestreno de \"El comentador. Averroes, el exilio de la razón\""
+ },
+ "19650": {
+  "categoria": "Exposiciones",
+  "fin": "20270104",
+  "inicio": "20261221T090000",
+  "lugar": "Centro UCOCultura (Plaza de la Corredera, 40)",
+  "titulo": "Hasta 03/01/27 - UCOCultura: Exposición de la colección de fotografías ganadoras del PBIFCPC"
+ },
+ "19703": {
+  "categoria": "Concursos y premios",
+  "fin": "",
+  "inicio": "20261221T080000",
+  "lugar": "Facultad de Ciencias del Trabajo",
+  "titulo": "21/12/2026 - I Olimpiadas Turismo"
+ },
+ "19705": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261104T193000",
+  "lugar": "Salón de Columnas, Edif. Universitario Pedro López de Alba (C/ Alfonso XIII)",
+  "titulo": "04/11/26, 19:30h - Presentación del poemario \"La Yedra\", de Elena Cobos Ruiz"
+ },
+ "19706": {
+  "categoria": "Exposiciones",
+  "fin": "20270227",
+  "inicio": "20261221T110000",
+  "lugar": "",
+  "titulo": "21/11/26 - 26/02/27 - Exposición \"El poder de la imagen en el Antiguo Régimen\""
+ },
+ "19708": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261110T210000",
+  "inicio": "20261110T163000",
+  "lugar": "IES Marques de Comares (C/ Juego de Pelota 54, Lucena - Córdoba)",
+  "titulo": "10-11/11/26 - Centro de Desarrollo de Lucena: Curso Curso «LinkedIn para profesionales del siglo XXI»"
+ },
+ "19710": {
+  "categoria": "Eventos deportivos",
+  "fin": "",
+  "inicio": "20261115T220000",
+  "lugar": "Parque de Miraflores (Córdoba)",
+  "titulo": "15/11/26 - XI Carrera de las Empresas, Infantil y Familiar"
+ },
+ "19712": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261111T090000",
+  "lugar": "CIR (Centro de Información y Recepción de la Mezquita-Catedral de Córdoba)",
+  "titulo": "11/11/26 - II Jornada \"La armonía de la sostenibilidad en la Mezquita-Catedral\""
+ },
+ "19714": {
+  "categoria": "Cine",
+  "fin": "",
+  "inicio": "20261113T093000",
+  "lugar": "",
+  "titulo": "04 - 13/11/26 - XVIII Muestra de Cine de Pueblos Indígenas"
+ },
+ "19716": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261124T123000",
+  "inicio": "20261123T090000",
+  "lugar": "Online",
+  "titulo": "23-24/11/26 - I Seminario Especializado \"En tierra común. Traducción e Interpretación al servicio de la sociedad\""
+ },
+ "19718": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261127T200000",
+  "inicio": "20261126T163000",
+  "lugar": "Virtual",
+  "titulo": "26-27/11/26 - I Seminario Internacional \"Traducción, Interpretación y Derecho\""
+ },
+ "19720": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261109T193000",
+  "lugar": "Salón de Columnas, Edif. Universitario Pedro López de Alba (C/ Alfonso XIII)",
+  "titulo": "09/11/26, 19:30h - Conferencia \"Juventud y nueva espiritualidad femenina, ¿qué está pasando?\", impartida por Soledad Gómez Navarro, Catedrática de Historia Moderna de la UCO"
+ },
+ "19723": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261114T230000",
+  "inicio": "20261113T180000",
+  "lugar": "Belmez (córdoba)",
+  "titulo": "13 - 14/11/26 - Aula de Fotografía e la UCO: Taller \"Pintar con luz\", impartido por Pedro Javier Alcaraz"
+ },
+ "19724": {
+  "categoria": "Congresos",
+  "fin": "20261111",
+  "inicio": "20261109T090000",
+  "lugar": "Rectorado de la Universidad de Córdoba (Avda Medina Azahara, 5)",
+  "titulo": "09 - 10/11/26 - Congreso \"XII Meeting on Fundamental Cosmology\", organizado por la Universidad de Córdoba"
+ },
+ "19725": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261109T190000",
+  "lugar": "Salón de Actos del Rectorado de la Universidad de Córdoba (Avda Medina Azahara 5)",
+  "titulo": "09/11/26, 19h - Conferencia \"¿El fin de la constante cosmológica? Lo que DESI nos cuenta sobre la energía oscura\", con Antón Baleato Lizancos"
+ },
+ "19733": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261201T203000",
+  "inicio": "20261110T180000",
+  "lugar": "",
+  "titulo": "10, 17,24/11 y 01/12/26 - Taller CANTAR LA MEMORIA: Carnaval, represión franquista y memoria democrática"
+ },
+ "19735": {
+  "categoria": "Concursos y premios",
+  "fin": "",
+  "inicio": "20261110T193000",
+  "lugar": "Salón de Columnas, Edif. Universitario Pedro López de Alba (C/ Alfonso XIII)",
+  "titulo": "10/11/26 . Entrega Premios Literarios Artemisa 2026"
+ },
+ "19737": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261202T193000",
+  "lugar": "Salón de Grados Facultad de Derecho y Ciencias Económicas y Empresariales de la UCO (Plaza de Puerta Nueva s/n)",
+  "titulo": "09/11 - 02/12/26 - Cátedra 4 de Diciembre de la Universidad de Córdoba: Actividades conmemorativas 4 Diciembre - Día de la bandera de Andalucía 2026"
+ },
+ "19739": {
+  "categoria": "Exposiciones",
+  "fin": "",
+  "inicio": "20261217T090000",
+  "lugar": "Sala de Exposiciones Campus de Colmenarejo (Madrid)",
+  "titulo": "06/11 - 17/12/26 - Exposición \"Formas en Diálogo\" de María Belén Morales en el Campus de Colmenarejo (Madrid)"
+ },
+ "19741": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261116T090000",
+  "lugar": "Facultad de Filosofía y Letras de la Universidad de Córdoba (Plaza Cardenal Salazar)",
+  "titulo": "16/11/26 - Reunión inicial del proyecto europeo AI Navigators “Kick-off Meeting Proyecto Europeo AI Navigators:\" Teachers as Human Guides in AI-Mediated Classrooms”"
+ },
+ "19742": {
+  "categoria": "Cooperación y solidaridad",
+  "fin": "",
+  "inicio": "20261130T090000",
+  "lugar": "Distintas localizaciones",
+  "titulo": "09 - 30/11/26 - Programación UCO 25N, Día Internacional de la Eliminación de la Violencia contra las Mujeres"
+ },
+ "19744": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261121T190000",
+  "inicio": "20261120T170000",
+  "lugar": "Sala de Exposiciones Paqui Gavilán en el Palacio Ducal, Plaza de la Constitución, El Carpio",
+  "titulo": "20 - 21/11/26 - Aula de Fotografía de la UCO: Taller \"Fotografía de retrato en movimiento\""
+ },
+ "19745": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261119T130000",
+  "inicio": "20261119T093000",
+  "lugar": "Casa Ciudadana (junto Biblioteca Municipal Ricardo Molina) Paseo Antonio Fernández Díaz Fosforito s/n, 14500 Puente Geni",
+  "titulo": "19/11/26 - FUNDECOR: II Jornada de Networking Formativo Empresarial en Puente Genil: «Financiación y acceso a recursos para el crecimiento de empresas y emprendedores y la colaboración empresarial como fórmula de crecimiento»"
+ },
+ "19746": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261216",
+  "inicio": "20261118T080000",
+  "lugar": "Virtual",
+  "titulo": "18/11 -15/12/26 - FUNDECOR: Curso virtual “International & Digital Marketer Expert”. Del 18 nov. al 15 dic. 2026 — Gratuito. Financiado por la Cátedra Andaluza de Internacionalización"
+ },
+ "19747": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270223T170000",
+  "inicio": "20261214T080000",
+  "lugar": "",
+  "titulo": "02-23/02/27 - FUNDECOR: Microcredencial online: «Impulsa tu negocio: SOFT SKILLS». Del 2 al 23 de febrero 2027 — Gratuito. En colaboración con Fundación “la Caixa”"
+ },
+ "19749": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270508",
+  "inicio": "20270208T080000",
+  "lugar": "Virtual y Aula de Formación del Campus de Rabanales",
+  "titulo": "08/02 - 07/05/27 - FUNDECOR: Curso semipresencial “Técnico en implantación de sistemas de producción sin residuos”. Bonificable por FUNDAE. Certificado por la UCO. Colabora: Zerya"
+ },
+ "19750": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270224",
+  "inicio": "20270209T080000",
+  "lugar": "Virtual",
+  "titulo": "09 - 23/02/27 - FUNDECOR: Curso virtual “Prevención de Riesgos Laborales”. Bonificable por FUNDAE. Certificado por la Universidad de Córdoba"
+ },
+ "19751": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261115",
+  "inicio": "20261113T084500",
+  "lugar": "Rectorado de la Universidad de Córdoba (Avda Medina Azahara, 5)",
+  "titulo": "13 - 14/11/26 - XXIII Jornadas Bibliotecarias de Andalucía"
+ },
+ "19753": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261121T170000",
+  "inicio": "20261121T110000",
+  "lugar": "Palacio de la Merced (Plaza de Colón 15, Córdoba)",
+  "titulo": "21/11/26 - Jornada Técnica de Apicultura, incluida en Expomiel 2026"
+ },
+ "19754": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261112T120000",
+  "lugar": "Aula Magna de la Facultad de Filosofía y Letras de la UCO (Plaza del cardenal Salazar, 3)",
+  "titulo": "12/11/26, 12h - Conferencia \"El oro, la cruz y la sangre: lo que España no nos contó de la Conquista\", impartida por el profesor de la Universidad de Guadalajara en México, Ricardo Acosta"
+ },
+ "19756": {
+  "categoria": "Cine",
+  "fin": "",
+  "inicio": "20261111T200000",
+  "lugar": "Filmoteca de Andalucía (C/ Medina y Corella s/n)",
+  "titulo": "11/11/26, 20h -Proyección de \"El Destino\", una película dirigida en 1997 por el cineasta egipcio Youssef Chahine"
+ },
+ "19760": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261112T193000",
+  "inicio": "20261112T173000",
+  "lugar": "Aula Cisco Campus de Rabanales",
+  "titulo": "12/11/26 - Aula de Seguridad y Redes de la UCO: Charla \"OSINT: fuentes abiertas aplicadas a la ciberseguridad\""
+ },
+ "19761": {
+  "categoria": "Congresos",
+  "fin": "",
+  "inicio": "20270202T080000",
+  "lugar": "Rectorado de la Universidad de Córdoba (Avda Medina Azahara, 5)",
+  "titulo": "02 - 05/02/27 - Congreso de la Sociedad Española de Biotecnología BIOTEC 2027"
+ },
+ "19763": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261124T183000",
+  "lugar": "Salón de Columnas, Edif. Universitario Pedro López de Alba (C/ Alfonso XIII)",
+  "titulo": "24/11/26, 18:30h - Conferencia \"Narrativas populistas en la era de Trump\""
+ },
+ "19764": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261118T193000",
+  "lugar": "Salón de Columnas, Edif. Universitario Pedro López de Alba (C/ Alfonso XIII)",
+  "titulo": "18/11/26, 19:30h - Presentación del poemario \"Con lo que queda\", de Calixto Torres"
+ },
+ "19766": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261114T120000",
+  "inicio": "20261114T093000",
+  "lugar": "Centro de Exposiciones, Ferias y Convenciones (CEFC) Córdoba",
+  "titulo": "14/11/26 - \"Saberes y sabores del queso\""
+ },
+ "19768": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261120T100000",
+  "lugar": "",
+  "titulo": "20/11/26 - Competición CTF organizada por alumnos y egresados de la EPSC y del Aula de Ciberseguridad y Redes"
+ },
+ "19770": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261125T123000",
+  "inicio": "20261125T093000",
+  "lugar": "Salón de Grados de la Facultad de Derecho y Ciencias Económicas y Empresariales de la UCO (Plaza Puerta Nueva, s/n)",
+  "titulo": "25/11/26, 09:30h - Cátedra de Industria de la Madera y el Mueble «Francisco Javier Torrero Mejías» de la Universidad de Córdoba,\"Simposium Nacional «Analizando la FP y la empleabilidad del sector madera, mueble y corcho. Madera, FP y Futuro»\""
+ },
+ "19772": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261116T103000",
+  "lugar": "Salón de Actos del Edificio de Servicios Sociales (C/ Antonio Sánchez Cuenca 6, Puente Genil)",
+  "titulo": "16/11//26 - Jornadas de presentación de los resultados del estudio sobre Tendencias Adictivas sin Sustancias en Jóvenes de la provincia de Córdoba (TASS): Puente Genil (Córdoba)"
+ },
+ "19773": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261117T123000",
+  "lugar": "Centro IMPULSA (C/ Doctor Vicente Pérez 1, Pozoblanco).",
+  "titulo": "17/11/26 - Jornadas de presentación de los resultados del estudio sobre Tendencias Adictivas sin Sustancias en Jóvenes de la provincia de Córdoba (TASS) - Pozoblanco (Córdoba)"
+ },
+ "19775": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261126T170000",
+  "inicio": "20261126T103000",
+  "lugar": "Casa de los Mora (C/ San Pedro, Lucena - Córdoba)",
+  "titulo": "26/11/26, 10:30h - Jornadas de presentación de los resultados del estudio sobre Tendencias Adictivas sin Sustancias en Jóvenes de la provincia de Córdoba (TASS): Lucena"
+ },
+ "19776": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261120T120000",
+  "inicio": "20261120T100000",
+  "lugar": "Sala Val del Omar Filmoteca de Andalucía (C/ Medina y Corella s/n)",
+  "titulo": "20/11/26, 10h - 21 Muestra de Cine Social: Masterclass \"La responsabilidad cultural del cineasta: competencias digitales en cine decolonial para miradas occidentales\""
+ },
+ "19780": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261202T173000",
+  "lugar": "Centro UCOCultura (Plaza de la Corredera, 40)",
+  "titulo": "02/12/26, 17:30h - Máster Class de Guitarra Eléctrica en el Centro UCO Cultura Corredera: \"¿Cómo conseguir tu sonido deseado?\""
+ },
+ "19782": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261121T200000",
+  "lugar": "Iglesia del Palacio de la Merced (Plaza de Colón 15, Córdoba)",
+  "titulo": "21/11/26, 20h - Concierto Coro Averroes UCO en las VI Jornadas de Patrimonio Barroco"
+ },
+ "19783": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261130T113000",
+  "lugar": "Aula PA B2 (PA7B120), Edificio Producción Animal, Campus de Rabanales, Córdoba",
+  "titulo": "30/11/26, 11:30h - Seminarios ENZOEM: \"Perfil temporal de microRNAs circulantes en plasma durante la fase temprana de la fasciolosis experimental ovina mediante cuantificación absoluta por RT-qPCR\""
+ },
+ "19785": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261119T114500",
+  "lugar": "Salón de Actos IES Séneca (Avda Menéndez Pidal s/n)",
+  "titulo": "19/11/26 - Conferencia \"La importancia de la democracia y el derecho en la tercera década del siglo XXI\", con motivo del Dia Internacional de la Filosofía. Ponente: Ángel B. Gómez Puerto, Profesor de Derecho Constitucional de la UCO"
+ },
+ "19787": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261126T140000",
+  "inicio": "20261126T110000",
+  "lugar": "Salón de Actos Facultad de Derecho y Ciencias Económicas y Empresariales de la UCO (Plaza de Puerta Nueva s/n)",
+  "titulo": "26/11/26, 11h - Centro de Documentación Europea: Jornada \"Encuentro sobre desinformación, narrativas sociales y participación democrática\""
+ },
+ "19789": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261120T190000",
+  "lugar": "Biblioteca Grupo Cántico",
+  "titulo": "20/11/26, 19:00 - Presentación de \"Google Maps no responde\", de María Rosal"
+ },
+ "19791": {
+  "categoria": "Cine",
+  "fin": "20261120",
+  "inicio": "20261118T170000",
+  "lugar": "",
+  "titulo": "18-19/11/26 - Masterclass \"EL CINE POR DENTRO: Tres miradas. Tres trayectorias. Una pasión\", en Córdoba y Doña Mencía"
+ },
+ "19793": {
+  "categoria": "Eventos deportivos",
+  "fin": "20261130",
+  "inicio": "20261128T080000",
+  "lugar": "Palacio Municipal de Deportes Vistalegre (Plaza de Vistalegre s/n, Córdoba)",
+  "titulo": "28-29/11/26 - 5º Festival de Yoga y Terapias Naturales \"Córdoba al natural\""
+ },
+ "19794": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261123T180000",
+  "lugar": "Facultad de Filosofía y Letras de la Universidad de Córdoba (Plaza Cardenal Salazar)",
+  "titulo": "23/11/26, 18h - Entrega de premios de la XIV edición Ucopoética"
+ },
+ "19796": {
+  "categoria": "Exposiciones",
+  "fin": "20270125",
+  "inicio": "20261221T100000",
+  "lugar": "Teatro Cómico Principal Córdoba (C/ Ambrosio de Morales)",
+  "titulo": "Del 25/11/26 - 24/01/27 - Exposición \"¿Y si fue Gerda? CAPA en el frente de Córdoba: los dos días que cambiaron la historia del fotoperiodismo\""
+ },
+ "19798": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261124T123000",
+  "lugar": "Sala de Grados \"Manuel Medina\" (Campus de Rabanales)",
+  "titulo": "24/11/26, 12:30h - 15º Ciclo de Conferencias Facultad de Ciencias: \"De errores y pegos vive el científico del futuro\", a cargo de Manuel Mora Márquez"
+ },
+ "19802": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261129",
+  "inicio": "20261127T170000",
+  "lugar": "Cine Coliseo Baena (Plaza de la Constitución 1, Baena - Córdoba)",
+  "titulo": "27-28/11/26, 17h - II Jornadas \"Mujer y Cine\""
+ },
+ "19804": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261202T200000",
+  "inicio": "20261202T170000",
+  "lugar": "Aula Magna de la Facultad de Filosofía y Letras de la UCO (Plaza del cardenal Salazar, 3)",
+  "titulo": "02/12/26, 17h - Masterclass de Ana Melendo Cruz \"¿A qué llamamos Querer?\" - \"Querer\" (Alauda Ruiz de Azúa, 2024)"
+ },
+ "19806": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261201T143000",
+  "inicio": "20261201T123000",
+  "lugar": "Sala de Grados \"Manuel Medina\" (Campus de Rabanales)",
+  "titulo": "01/12/26, 12:30h - FUNDECOR: Jornada \"Energía Sostenible, ¿solución o espejismo?\""
+ },
+ "19807": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261203T143000",
+  "inicio": "20261203T123000",
+  "lugar": "Sala Coworking Campus de Rabanales",
+  "titulo": "03/12/26, 12:30h - FUNDECOR: Jornada: La ingeniería que viene: el poder de la IA en BIM y digitalización"
+ },
+ "19809": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261126T143000",
+  "inicio": "20261126T123000",
+  "lugar": "Virtual",
+  "titulo": "26/11/26, 12:30h - FUNDECOR: Encuentro Online: Sensorización y digitalización de la cadena de frío agroalimentaria."
+ },
+ "19810": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261124T140000",
+  "inicio": "20261124T090000",
+  "lugar": "Escuela Politécnica Superior de Bélmez (Avda de la Universidad s/n, Bélmez, Córdoba)",
+  "titulo": "24/11/26, 09:00h - FUNDECOR: Servicio de orientación para estudiantes UCO en la Escuela Politécnica de Belmez"
+ },
+ "19811": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261125T153000",
+  "inicio": "20261125T080000",
+  "lugar": "Campus de Rabanales de la Universidad de Córdoba",
+  "titulo": "25/11/26 - FUNDECOR: Servicio de orientación para estudiantes UCO en el Campus de Rabanales"
+ },
+ "19812": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261126T120000",
+  "inicio": "20261126T090000",
+  "lugar": "Facultad de Filosofía y Letras de la Universidad de Córdoba (Plaza Cardenal Salazar)",
+  "titulo": "26/11/26, 09h - FUNDECOR: Servicio de orientación para estudiantes UCO en la Facultad de Filosofía y Letras"
+ },
+ "19814": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261125T190000",
+  "lugar": "Salón de Columnas, Edif. Universitario Pedro López de Alba (C/ Alfonso XIII)",
+  "titulo": "25/11/26, 19h - Presentación del nº 20 de la revista de poesía \"Suspiro de Artemisa. Homenaje a Carlos Clementson\""
+ },
+ "19816": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261126T170000",
+  "lugar": "Facultad de Ciencias de la Educación y Psicología de la Universidad de Córdoba (C/ San Alberto Magno s/n)",
+  "titulo": "26/11/26, 17:00h - \"Hilvanando la memoria\", con María Rosal"
+ },
+ "19818": {
+  "categoria": "Eventos culturales",
+  "fin": "20261127T143000",
+  "inicio": "20261127T100000",
+  "lugar": "Moriles (Córdoba)",
+  "titulo": "27/11/26,10h - Visita a los lagares históricos de la DOP Montilla-Moriles"
+ },
+ "19819": {
+  "categoria": "Cine",
+  "fin": "",
+  "inicio": "20261126T180000",
+  "lugar": "Aula Magna de la Facultad de Filosofía y Letras de la UCO (Plaza del cardenal Salazar, 3)",
+  "titulo": "26/11/26, 18h - Aula de Cine de la UCO: Cineforum \"Cena de Medianoche\", dirigida por Frank Borzage en 1.937"
+ },
+ "19821": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261126T113000",
+  "inicio": "20261126T100000",
+  "lugar": "Cafetería Aulario Campus de Rabanales",
+  "titulo": "26/11/26, 10h - Centro Universitario de Desarrollo del Aceite de Oliva (CUDAO):Desayuno saludable con motivo del Día Mundial del Olivo en la UCO"
+ },
+ "19823": {
+  "categoria": "Cooperación y solidaridad",
+  "fin": "20261126T120000",
+  "inicio": "20261126T100000",
+  "lugar": "Kiosco de Los Gallipatos (Campus de Rabanales)",
+  "titulo": "26/11/26, 10h - ¡Regresan los desayunos solidarios al Kiosco de los Gallipatos!"
+ },
+ "19824": {
+  "categoria": "Cooperación y solidaridad",
+  "fin": "20261126",
+  "inicio": "20261125",
+  "lugar": "Escalera de entrada Rectorado de la Universidad de Córdoba (Avda Medina Azahara, 5)",
+  "titulo": "25/11/26, 12h - Acción simultánea: lectura del Manifiesto del 25N en cada facultad y centro con motivo del 25N en la UCO"
+ },
+ "19826": {
+  "categoria": "Cine",
+  "fin": "",
+  "inicio": "20261216T173000",
+  "lugar": "Filmoteca de Andalucía (C/ Medina y Corella s/n)",
+  "titulo": "16/12/26, 17:30h - Preestreno del documental “El laberinto ucraniano”, una historia de solidaridad y resilencia de la comunidad ucraniana residente en Córdoba"
+ },
+ "19828": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261204T120000",
+  "lugar": "Salón de Grados Facultad de Derecho y Ciencias Económicas y Empresariales de la UCO (Plaza de Puerta Nueva s/n)",
+  "titulo": "04/12/26, 12h - Jornada Día de la Constitución \"Constitución, Derecho Penal y Unión Europea\""
+ },
+ "19830": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261202T190000",
+  "lugar": "Salón de Columnas, Edif. Universitario Pedro López de Alba (C/ Alfonso XIII)",
+  "titulo": "02/12/26, 19h - Presentación del poemario \"Antes y después, Budapest. Colección de poesía ALSUR nº6\", de Marta Sánchez Jiménez-Valiente"
+ },
+ "19832": {
+  "categoria": "Cooperación y solidaridad",
+  "fin": "20261203T120000",
+  "inicio": "20261203T100000",
+  "lugar": "Kiosco de Los Gallipatos (Campus de Rabanales)",
+  "titulo": "03/12/26, 10h - Desayuno Solidario en el Kiosco de los Gallipatos con la Fundación Xul"
+ },
+ "19834": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261204T123000",
+  "lugar": "Aula C6-B4 Edificio C6 \"Severo Ochoa\" (Campus de Rabanales)",
+  "titulo": "04/12/26, 12:30h - UCO BioResearch Seminars: 'Uncovering Molecular Diversity in the Microbial Ocean: From Photosynthetic Antennas"
+ },
+ "19835": {
+  "categoria": "Concursos y premios",
+  "fin": "",
+  "inicio": "20261209T183000",
+  "lugar": "Salón de Actos del Rectorado",
+  "titulo": "09/12/26, 18:30 - Entrega del V Premio Memoria Viva"
+ },
+ "19837": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261202T200000",
+  "lugar": "Sala Orive (Plaza de Orive 2, Córdoba)",
+  "titulo": "02/12/26, 20H - Coro Averroes de la Universidad de Córdoba participa en la XXXIV Muestra de Corales Cordobesas con un concierto de Navidad"
+ },
+ "19838": {
+  "categoria": "Eventos culturales",
+  "fin": "",
+  "inicio": "20261214T183000",
+  "lugar": "Sala Mudéjar del Rectorado de la Universidad de Córdoba (Avda Medina Azahara 5)",
+  "titulo": "14/12/26 - Presentación del libro \"La biografía de Don Enrique Martín Gutiérrez, un ilustrado en la Córdoba del siglo XIX\""
+ },
+ "19840": {
+  "categoria": "Cine",
+  "fin": "",
+  "inicio": "20261204T180000",
+  "lugar": "Aula Magna de la Facultad de Filosofía y Letras de la UCO (Plaza del cardenal Salazar, 3)",
+  "titulo": "04/12/26, 18h - Aula de Cine de la UCO: Cineforum con la proyección de \"The Bed You Sleep In\" (1993, Jon Jost)"
+ },
+ "19841": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261203T123000",
+  "lugar": "Sala Coworking Campus de Rabanales",
+  "titulo": "03/12/26, 12:30h - Ponencia \"La ingeniería que viene: El poder de la IA en BIM y digitalización\""
+ },
+ "19843": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270701",
+  "inicio": "20270201T090000",
+  "lugar": "",
+  "titulo": "01/02 - 30/06/27 - Curso de Formación Permanente \"One Health en Acción: Vigilancia de vectores, ciencia ciudadana y comunicación científica\""
+ },
+ "19845": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "",
+  "inicio": "20261202T180000",
+  "lugar": "Virtual",
+  "titulo": "02/12/26, 18h - Conferencia \"Biomasa, Biogás y Biometano: oportunidades de negocio y claves de mercado para impulsar la bioeconomía circular\""
+ },
+ "19847": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261210T123000",
+  "inicio": "20261210T090000",
+  "lugar": "Espacio de Coworking Campus de Rabanales",
+  "titulo": "10/12/26, 09.00h - FUNDECOR: Jornada sobre Silver Economy y emprendimiento intergeneracional"
+ },
+ "19849": {
+  "categoria": "Eventos culturales",
+  "fin": "20261212T220000",
+  "inicio": "20261212T200000",
+  "lugar": "Iznájar, España",
+  "titulo": "12/12/26 - Aula de Teatro de la UCO: Representación de la obra \"Panorama desde el puente\""
+ },
+ "19855": {
+  "categoria": "Seminario",
+  "fin": "20261210T180000",
+  "inicio": "20261210T160000",
+  "lugar": "Campus Rabanales, N-IV, Córdoba, España",
+  "titulo": "10/12/26 - Aula de Ciberseguridad y Redes: Ponencia \"De OSINT a DARKINT: Investigación Digital Aumentada con Agentes de IA y Software Libre\""
+ },
+ "19857": {
+  "categoria": "Eventos culturales",
+  "fin": "20261210T210000",
+  "inicio": "20261210T190000",
+  "lugar": "Sala Vimcorsa, Calle Ángel de Saavedra, Córdoba, España",
+  "titulo": "10/12/26 - Presentación del libro \"Córdoba Romana.La consolidación de la ciudad clásica\", de Desiderio Vaquerizo Gil"
+ },
+ "19858": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261214T140000",
+  "inicio": "20261214T093000",
+  "lugar": "Rectorado de la Universidad de Córdoba, Avenida de Medina Azahara, Córdoba, España",
+  "titulo": "14/12/26 - Jornadas \"Poder Andaluz. Un diálogo intergeneracional\""
+ },
+ "19859": {
+  "categoria": "Eventos culturales",
+  "fin": "20261209T210000",
+  "inicio": "20261209T190000",
+  "lugar": "Facultad de Filosofía y Letras, Plaza Cardenal Salazar, Córdoba, España",
+  "titulo": "09/12/26 - Presentación del libro \"El Canal del Gran Priorato de San Juan, de Juan de Villanueva\", de Bernardo Sevillano Martín"
+ },
+ "19861": {
+  "categoria": "Exposiciones",
+  "fin": "20270227T140000",
+  "inicio": "20261215T103000",
+  "lugar": "Archivo Histórico Provincial de Córdoba, C. Pompeyos, Córdoba, España",
+  "titulo": "15/12/26 - 27/02/27 - Exposición \"Entre lanas y merinos. Una historia con Futuro\""
+ },
+ "19862": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261214T190000",
+  "inicio": "20261214T170000",
+  "lugar": "Facultad de Filosofía y Letras, Plaza Cardenal Salazar, Córdoba, España",
+  "titulo": "14/12/26 - \"Memoriers. Historia. Memoria Democrática y Redes Sociales\""
+ },
+ "19863": {
+  "categoria": "Cooperación y solidaridad",
+  "fin": "20261210T120000",
+  "inicio": "20261210T100000",
+  "lugar": "Campus Rabanales, N-IV, Córdoba, España",
+  "titulo": "10/12/26 - Desayuno Solidario del Kiosco de los Gallipatos: Plataforma del Voluntariado de Córdoba"
+ },
+ "19864": {
+  "categoria": "Seminario",
+  "fin": "20270113T210000",
+  "inicio": "20270113T190000",
+  "lugar": "El Astromono, Plaza de las Cañas, Córdoba, España",
+  "titulo": "13/01/27 - Encuentros Cienciaficcionados - Her, de Spike Jonze"
+ },
+ "19865": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270127T210000",
+  "inicio": "20270127T190000",
+  "lugar": "El Astromono, Plaza de las Cañas, Córdoba, España",
+  "titulo": "27/01/27 - Encuentros Cienciaficcionados - Ready Player One, de Ernest Cline"
+ },
+ "19866": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270210T210000",
+  "inicio": "20270210T190000",
+  "lugar": "El Astromono, Plaza de las Cañas, Córdoba, España",
+  "titulo": "10/02/27 - Encuentros Cienciaficcionados - El Colapso, de Les Parasites"
+ },
+ "19867": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270224T210000",
+  "inicio": "20270224T190000",
+  "lugar": "El Astromono, Plaza de las Cañas, Córdoba, España",
+  "titulo": "24/02/27 - Encuentros Cienciaficcionados - Hacia las estrellas, de Mary Robinette Kowal"
+ },
+ "19868": {
+  "categoria": "Eventos deportivos",
+  "fin": "20261212T203000",
+  "inicio": "20261212T183000",
+  "lugar": "Palacio Municipal de Deportes Vista Alegre., Plaza de Vista Alegre, Córdoba, España",
+  "titulo": "12/12/26 - Promoción CÓRDOBA C.B.: entradas para la comunidad educativa UCO próximo partido"
+ },
+ "19870": {
+  "categoria": "Cine",
+  "fin": "20261211T200000",
+  "inicio": "20261211T180000",
+  "lugar": "Facultad de Filosofía y Letras, Plaza Cardenal Salazar, Córdoba, España",
+  "titulo": "11/12/26 - Cinefórum \"Valeria y la semana de las maravillas\""
+ },
+ "19871": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261215T210000",
+  "inicio": "20261215T193000",
+  "lugar": "Rectorado de la Universidad de Córdoba, Avenida de Medina Azahara, Córdoba, España",
+  "titulo": "15/12/26 - Conferencia magistral: ¿El sueño, fuente de salud y felicidad\""
+ },
+ "19872": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261217T140000",
+  "inicio": "20261217T090000",
+  "lugar": "Casa de los Mora - Lucena, Calle San Pedro, Lucena, España",
+  "titulo": "17/12/26 - Jornada formativa · Cátedra del Frío UCO Soluciones térmicas avanzadas en el sector agroalimentario"
+ }
+}
