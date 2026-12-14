@@ -208,7 +208,7 @@ const now=new Date(),TODAY=key(now);
 const fmt=d=>`${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`;
 const hm=d=>`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
 const img=(p,big)=>p?U+'media/'+(big?p.replace(/_S\.jpg$/,'_L.jpg'):p):'';
-const link=u=>u.startsWith('a')?`${U}index.php?option=com_acymailing&ctrl=url&subid=&urlid=${u.slice(1).split('.')[0]}&mailid=${u.split('.')[1]}`:U+u;
+const link=u=>/^https?:/.test(u)?u:u.startsWith('a')?`${U}index.php?option=com_acymailing&ctrl=url&subid=&urlid=${u.slice(1).split('.')[0]}&mailid=${u.split('.')[1]}`:U+u;
 const clean=t=>{for(let k=0;k<3;k++){const m=t.match(/^(.{0,42}?)\s[-–]\s(.+)$/);if(m&&/\d/.test(m[1])&&!/[a-záéíóú]/i.test(m[1].replace(/del|hasta|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|\by\b|h\b/gi,'')))t=m[2];else break}return t};
 const y4=y=>y?(y.length==2?2000+ +y:+y):0;
 

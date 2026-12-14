@@ -355,7 +355,10 @@ def actualizar_agenda(ref: dt.date) -> int:
 # ------------------------------------------------------------------- web estática
 def corto(url: str) -> str:
     """Acorta los enlaces para que el JSON de la web pese menos (la plantilla los rehace)."""
-    m = re.search(r"urlid=(\d+)&(?:amp;)?mailid=(\d+)", url)
+    # Enlaces de seguimiento del boletín, en sus dos formas:
+    #   index.php?option=com_acymailing&ctrl=url&urlid=60007&mailid=5031
+    #   .../boletines/url/urlid-60007/mailid-5031   (en el RSS, a veces con la ruta duplicada)
+    m = re.search(r"urlid[=-](\d+)(?:&(?:amp;)?|/|&(?:amp;)?subid=[^&]*&(?:amp;)?)mailid[=-](\d+)", url)
     if m:
         return f"a{m[1]}.{m[2]}"
     m = re.search(r"/servicios/actualidad/(.+?)(?:\?|$)", url)

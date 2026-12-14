@@ -68,6 +68,8 @@ class Pruebas(unittest.TestCase):
 
     def test_corto(self):
         self.assertEqual(b.corto("https://www.uco.es/servicios/actualidad/index.php?option=com_acymailing&ctrl=url&subid=&urlid=60007&mailid=5031"), "a60007.5031")
+        self.assertEqual(b.corto("https://www.uco.es/servicios/actualidad/servicios/actualidad/boletines/url/urlid-60061/mailid-5019?subid=0"), "a60061.5019")
+        self.assertEqual(b.corto("servicios/actualidad/boletines/url/urlid-60061/mailid-5019"), "a60061.5019")
         self.assertEqual(b.corto("https://www.uco.es/servicios/actualidad/ciencia/item/170053-x?lang=es"), "ciencia/item/170053-x")
 
 
