@@ -1,0 +1,59 @@
+"""Pruebas de los lectores con ejemplos reales recortados. Uso: python -m unittest discover tests"""
+import sys
+import unittest
+from pathlib import Path
+
+AQUI = Path(__file__).parent
+sys.path.insert(0, str(AQUI.parent))
+import boletines_uco as b  # noqa: E402
+
+ARCHIVO = """<div class="archiveRow archiveRow1"><span class="acyarchivetitle"><a onclick="acymailing.openpopup('/servicios/actualidad/boletines/listid-1/mailid-5031-boletin-general-nueva-imagen?tmpl=component&tmpl=component',750,550); return false;" class="acymailingpopup " >Boletín de Novedades - Lunes, 14 de Diciembre de 2026</a></span><span class="sentondate">Enviado en 14 Diciembre 2026</span></div><div class="archiveRow archiveRow2"><span class="acyarchivetitle"><a onclick="acymailing.openpopup('/servicios/actualidad/boletines/listid-1/mailid-5030-boletin-general-nueva-imagen?tmpl=component&tmpl=component',750,550); return false;" class="acymailingpopup " >Boletín de Novedades - Sábado, 12 de Diciembre de 2026</a></span></div>"""
+
+ICS = ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VTIMEZONE\r\nTZID:Europe/Madrid\r\nBEGIN:STANDARD\r\n"
+       "DTSTART:20251214T103000\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:UCOSYMP-164267\r\n"
+       "CATEGORIES:Exposiciones\r\nSUMMARY:15/12/26 - 27/02/27 - Exposición \"Entre lanas y merinos. Una historia\r\n"
+       "  con Futuro\"\r\nLOCATION:Archivo Histórico Provincial de Córdoba\\, C. Pompeyos\\, Córdoba\r\n"
+       "DTSTART;TZID=Europe/Madrid:20261215T103000\r\nDTEND;TZID=Europe/Madrid:20270227T140000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+
+
+class Pruebas(unittest.TestCase):
+    def test_archivo(self):
+        l = b.leer_archivo(ARCHIVO)
+        self.assertEqual([x["id"] for x in l], [5031, 5030])
+        self.assertEqual(l[0]["fecha"], "2026-12-14")
+        self.assertTrue(l[0]["url"].endswith("mailid-5031-boletin-general-nueva-imagen?tmpl=component"))
+
+    def test_boletin(self):
+        items = b.leer_boletin((AQUI / "ejemplo_boletin.html").read_text("utf-8"))
+        aps = [i["apartado"] for i in items]
+        tit = [i["titulo"] for i in items]
+        self.assertEqual(aps[0], "Actualidad universitaria")
+        self.assertIn("La Universidad de Córdoba organiza", tit[0])
+        self.assertIn("Grado de Derecho", items[0]["entradilla"])
+        self.assertIn("Her", items[1]["entradilla"])
+        self.assertEqual(aps.count("Actualidad universitaria"), 2)        # sin «Más información»
+        self.assertIn("Otras noticias", aps)
+        self.assertEqual(aps.count("Esta semana en la UCO. Agenda de Actividades"), 2)
+        self.assertIn("I Olimpiadas Turismo", tit[4])
+        self.assertTrue(any(t.startswith("Convocatoria de ayudas") for t in tit))  # sin «»»
+        self.assertIn("Investigación", aps)
+        self.assertIn("Innovación y Transferencia", aps)
+        self.assertFalse(any("Gerencia" in t or "Lea nuestras" in t for t in tit))  # comentarios y pie
+        self.assertNotIn("UCOcultura", aps)
+        self.assertEqual(len(items), 8)
+
+    def test_ics(self):
+        ev = b.leer_ics(ICS)
+        self.assertEqual(ev["categoria"], "Exposiciones")
+        self.assertEqual(ev["inicio"], "20261215T103000")
+        self.assertEqual(ev["fin"], "20270227T140000")
+        self.assertIn("con Futuro", ev["titulo"])
+        self.assertEqual(ev["lugar"], "Archivo Histórico Provincial de Córdoba, C. Pompeyos, Córdoba")
+
+    def test_corto(self):
+        self.assertEqual(b.corto("https://www.uco.es/servicios/actualidad/index.php?option=com_acymailing&ctrl=url&subid=&urlid=60007&mailid=5031"), "a60007.5031")
+        self.assertEqual(b.corto("https://www.uco.es/servicios/actualidad/ciencia/item/170053-x?lang=es"), "ciencia/item/170053-x")
+
+
+if __name__ == "__main__":
+    unittest.main()

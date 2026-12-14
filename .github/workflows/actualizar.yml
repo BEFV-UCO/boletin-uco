@@ -1,0 +1,62 @@
+name: Actualizar boletines
+
+# Dos veces al día, por la mañana (cuando ya se ha enviado el boletín) y a primera hora
+# de la tarde. GitHub usa hora UTC: 08:40 y 13:40 UTC son las 09:40 y 14:40 en invierno
+# y las 10:40 y 15:40 en verano (hora de Córdoba).
+on:
+  schedule:
+    - cron: "40 8,13 * * *"
+  workflow_dispatch:         # botón «Run workflow» para actualizar a mano
+  push:
+    branches: [main]
+    paths-ignore: ["data/**", "README.md"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: actualizar-boletines
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Comprobar los lectores
+        run: python -m unittest discover tests
+
+      - name: Descargar boletines y agenda, y generar la web
+        env:
+          TZ: Europe/Madrid
+        run: python boletines_uco.py
+
+      - name: Guardar los datos descargados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Boletines y agenda $(TZ=Europe/Madrid date '+%Y-%m-%d %H:%M')" || echo "Sin cambios en los datos"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+
+  publicar:
+    needs: generar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

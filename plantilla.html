@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visor del Boletín de Novedades UCO</title>
+<meta name="claude:search" content="Visor de los boletines diarios de noticias de la Universidad de Córdoba, con las novedades de cada día separadas de lo que se repite y agrupadas por tema. Incluye una agenda mensual dividida en actividades culturales y académicas o científicas, y una lista de convocatorias ordenadas por fecha de cierre. Usa los colores corporativos de la UCO: azul, granate y amarillo albero, con títulos en Palatino.">
+<style>
+/* Colores corporativos del Manual de Identidad UCO 2020: Pantone 274 C #221d51, 187 C #911f30, 7408 C #e8bc26, Black C #222221 */
+:root{color-scheme:light dark;--uco:#221d51;--gra:#911f30;--ocre:#e8bc26;--bg:light-dark(#fff,#12112a);--soft:light-dark(#f3f3f8,#1c1a3a);--line:light-dark(#e1e0ea,#2f2c55);--ink:light-dark(#222221,#ecebf5);--hd:light-dark(#221d51,#ecebf5);--mut:light-dark(#5a5870,#a8a6c4);--acc:light-dark(#911f30,#f07a8a);--cul:light-dark(#911f30,#b8344a);--aca:light-dark(#221d51,#625bc8);--serif:Palatino,'Palatino Linotype','Book Antiqua','URW Palladio L',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Helvetica Neue',Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{line-height:1.15;margin:0;font-family:var(--serif);color:var(--hd);font-weight:700}button,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--bg);color:var(--hd);border-bottom:4px solid var(--uco)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand span{border-left:6px solid var(--gra);padding-left:14px}
+.brand b{display:block;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.1}.brand small{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.brand b{font-size:19px}}
+header nav{display:flex;gap:4px}
+header nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+header nav a[aria-current=page]{background:var(--uco);color:#fff}
+header nav a:not([aria-current]):hover{background:var(--soft)}
+.search{flex:1 1 220px;max-width:320px;position:relative}
+.search input{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);padding:0 16px 0 40px;font-size:16px;background:var(--soft);color:var(--ink)}
+.search input::placeholder{color:var(--mut)}
+.search svg{position:absolute;left:14px;top:13px}
+</style>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#boletin"><span><b>Boletín de Novedades</b><small>Universidad de Córdoba · visor del boletín diario</small></span></a>
+  <nav aria-label="Secciones"><a href="#boletin" data-v="boletin">Boletín</a><a href="#agenda" data-v="agenda">Agenda</a><a href="#plazos" data-v="plazos">Plazos</a></nav>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar en boletines y agenda" aria-label="Buscar"></label>
+ </div>
+</header>
+
+<style>
+.days{background:var(--uco);color:#fff}
+.days .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px;flex:1}
+.chips button{flex:none;scroll-snap-align:start;border:1px solid rgba(255,255,255,.25);background:none;border-radius:10px;padding:6px 12px;min-height:44px;cursor:pointer;text-align:center;line-height:1.2;font-size:13px}
+.chips button b{display:block;font-size:17px}
+.chips button[aria-pressed=true]{background:var(--ocre);border-color:var(--ocre);color:var(--uco)}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;flex:none;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--ocre)}
+</style>
+<div class="days" id="daysbar">
+ <div class="wrap"><div class="chips" id="chips" role="group" aria-label="Boletines"></div>
+ <label class="tog"><input type="checkbox" id="onlynew" checked> Solo lo nuevo</label></div>
+</div>
+
+<main id="app"></main>
+
+<style>
+.lead{background:var(--soft);border-bottom:1px solid var(--line)}
+.lead .wrap{padding-block:28px 32px;display:grid;gap:24px}
+.datehead h1{font-size:clamp(32px,5vw,48px);font-weight:700;letter-spacing:-.01em}
+.datehead p{margin:.4em 0 0;color:var(--mut)}
+.datehead p b{color:var(--acc)}
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.hcard{background:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1px solid var(--line)}
+.hcard:first-child{background:var(--uco);color:#fff;border-color:var(--uco)}.hcard:first-child h2,aside .box.dark h3,aside .box.dark b{color:#fff}
+.hcard h2{font-size:clamp(20px,2.4vw,26px);font-weight:700}
+.hcard p{margin:0;font-size:15px;opacity:.85}
+.hcard .more{margin-top:auto;font-weight:600;font-size:14px;color:var(--ocre)}
+.hcard:not(:first-child) .more{color:var(--acc)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;padding-block:32px 48px}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}}
+.grp{margin-bottom:34px}
+.grp>h2{font-size:22px;font-weight:700;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:6px}
+.grp>h2 span{font-size:14px;font-weight:600;color:var(--mut)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.it:hover .t{text-decoration:underline}
+.it .t{font-weight:600;font-size:16px}
+.it .m{grid-column:1;font-size:13px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}
+.it .side{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:13px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--acc);color:#fff;line-height:1.5}
+.tag.old{background:none;color:var(--mut);border:1px solid var(--line);font-weight:600}
+.dl{font-weight:700;color:var(--acc)}
+.hidden-note{font-size:14px;color:var(--mut);padding-top:10px}
+.hidden-note button{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--acc);font-weight:600;min-height:44px}
+aside .box{border-radius:14px;padding:20px;margin-bottom:22px;background:var(--soft)}
+aside .box.dark{background:var(--uco);color:#fff}
+aside h3{font-size:18px;font-weight:700;margin-bottom:10px}
+aside .ev .dbox{align-self:start}aside .gh{color:inherit;font-size:14px;margin:14px 0 2px}aside .gh::before{background:var(--g);outline:1px solid rgba(255,255,255,.6)}aside .ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(127,127,127,.25);text-decoration:none;font-size:14px}
+.dbox{border-radius:8px;text-align:center;line-height:1.1;padding:6px 0;font-weight:700;font-size:20px;background:var(--ocre);color:var(--uco)}
+.dbox small{display:block;font-size:11px;font-weight:700;text-transform:lowercase}
+aside .ev b{display:block;font-weight:600}
+aside .ev span{opacity:.75;font-size:13px}
+aside .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;color:inherit}
+</style>
+
+<style>
+.cal-head{background:var(--soft);border-bottom:1px solid var(--line)}
+.cal-head .wrap{padding-block:24px;display:flex;flex-wrap:wrap;align-items:end;gap:16px}
+.cal-head h1{font-size:clamp(32px,5vw,48px);font-weight:700;margin-right:auto;text-transform:capitalize}
+.mnav{display:flex;gap:6px}.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:16px;border-left:2px solid var(--ink)}
+.seg a:first-child{border-left:0}
+.seg a small{font-weight:600;font-size:13px;opacity:.8}
+.seg a[aria-current=true]{background:var(--g);color:#fff}.seg a[aria-current=true][href='#agenda']{color:var(--bg)}
+.seg a .sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--g);margin-right:8px;vertical-align:-1px}
+.seg a[aria-current=true] .sw{background:#fff}
+@media(max-width:600px){.seg a{font-size:14px;padding:8px 10px}.seg a small{font-size:12px}}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 40px}
+.gh{font-size:15px;font-weight:700;color:var(--g);margin:18px 0 4px;display:flex;align-items:center;gap:8px}
+.gh::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--g)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 4px;align-items:center}
+.cats>span{font-size:13px;font-weight:600;color:var(--mut);margin-right:4px}
+.cats button{min-height:40px;border-radius:20px;border:1px solid var(--line);--c:var(--ink);background:none;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.long{margin:22px 0 6px}
+.long h2,.dayp h2{font-size:18px;font-weight:700;margin-bottom:10px}
+.lrow{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0;text-decoration:none;font-size:14px}
+.lrow .lt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.track{position:relative;height:22px;background:var(--soft);border-radius:4px}
+.track b{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--c);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.track .now{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:18px}
+.grid .wd{font-size:12px;font-weight:700;color:var(--mut);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:lowercase}
+.cell{min-height:118px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;background:var(--bg);text-align:left;border-top:0;border-left:0;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:stretch}
+.cell.out{background:var(--soft);opacity:.55}
+.cell .n{font-weight:700;font-size:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.cell.today .n{background:var(--acc);color:#fff}
+.cell[aria-pressed=true]{outline:3px solid var(--ocre);outline-offset:-3px}
+.cell .e{font-size:12px;line-height:1.3;border-left:3px solid var(--c);padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.cell .x{font-size:12px;color:var(--mut);font-weight:600}
+.dots{display:none;gap:3px;flex-wrap:wrap}.dots i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+@media(max-width:700px){.cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.cats button{flex:none}.cell{min-height:64px}.cell .e,.cell .x{display:none}.dots{display:flex}.lrow{grid-template-columns:minmax(0,1fr)}}
+.dayp{padding:26px 0 48px}
+.evc{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.evc .hr{font-weight:700;font-size:18px;color:var(--c)}
+.evc .hr small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.evc h3{font-size:17px;font-weight:700;margin-bottom:4px}
+.evc p{margin:0 0 6px;font-size:14px;color:var(--mut)}
+.evc .lk{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.evc .lk a{color:var(--acc);min-height:32px;display:inline-flex;align-items:center}
+.pill{font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:20px;padding:2px 9px;display:inline-block;margin-bottom:6px}
+</style>
+
+<style>
+.pz-head{background:var(--soft);border-bottom:1px solid var(--line)}
+.pz-head .wrap{padding-block:28px}
+.pz-head h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+.pz-head p{margin:.4em 0 0;color:var(--mut);max-width:70ch}
+.pz{padding-block:24px 48px}
+.pz h2{font-size:20px;font-weight:700;margin:26px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.prow{display:grid;grid-template-columns:72px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.prow .t{font-weight:600}
+.prow .m{font-size:13px;color:var(--mut)}
+.left{font-size:13px;font-weight:700;text-align:right}
+.left{display:block}.bar{display:block;height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.prow.soon .dbox{background:var(--gra);color:#fff}
+.prow.past{opacity:.6}.prow.past .dbox{background:var(--soft);color:var(--mut)}
+@media(max-width:600px){.prow{grid-template-columns:60px minmax(0,1fr)}.prow .lw{grid-column:2}.left{text-align:left}}
+</style>
+
+<style>
+footer{background:var(--uco);color:#fff;font-size:14px}
+footer .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+footer .ft{flex:1;display:flex;flex-direction:column;gap:6px}
+footer p{margin:0;max-width:70ch;opacity:.85}
+footer a{color:var(--ocre);font-weight:600}
+</style>
+<footer><div class="wrap">
+ <div class="ft"><p><b>Visor del Boletín de Novedades de la UCO</b>, elaborado por el Departamento de Botánica, Ecología y Fisiología Vegetal. No es una publicación oficial: reorganiza el contenido público del <a href="https://www.uco.es/servicios/actualidad/boletines">Boletín de Novedades</a> y de la <a href="https://www.uco.es/servicios/actualidad/agenda">Agenda</a> de la Universidad de Córdoba, donde está siempre la información original.</p>
+ <p id="act">Se actualiza cada día.</p></div>
+</div></footer>
+
+<script>
+{
+const U='https://www.uco.es/servicios/actualidad/';
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const CC=['#5b4b8a','#a41e34','#c46a14','#2f6f8f','#8a6d00','#1f7a7a','#b0306a','#3d7a4c','#6b6b78'];
+const CULT=[1,2,5,6,7];
+const GC={cul:'var(--cul)',aca:'var(--aca)'},GN={cul:'Cultura',aca:'Académica y científica'},GS={cul:'cultura',aca:'academica'};
+// Cultura: cine, teatro, música, exposiciones, libros, divulgación, deporte y vida universitaria.
+// Académica y científica: jornadas, seminarios, congresos, cursos y formación.
+const ACA=/fundecor|microcredencial|curso|congreso|seminari|webinar|ponencia|bioresearch|enzoem|simposi|olimpiada|orientaci[oó]n/i;
+const CUL=/libro|poemario|poes[ií]a|concierto|coro|teatro|cine|documental|exposici[oó]n|muestra|master ?class|m[aá]ster class|guitarra|flamenco|ucocultura|tertulia|cienciaficcionados|lagares|visita|aeternitas|festival|m[uú]sica|memoria|desayuno|yoga|partido|25n|conmemorativ/i;
+const grpOf=(c,t)=>ACA.test(t)?'aca':(CULT.includes(c)||CUL.test(t))?'cul':'aca';
+const GROUPS=[
+ {n:'Noticias',s:[1]},
+ {n:'Convocatorias, investigación y formación',s:[3,4,5,6,11,13]},
+ {n:'Información administrativa',s:[7]},
+ {n:'Servicios y centros',s:[9,10,12]},
+ {n:'Representación laboral',s:[8]}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),s[8]=='T'?+s.slice(9,11):0,s[8]=='T'?+s.slice(11,13):0);
+const key=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const now=new Date(),TODAY=key(now);
+const fmt=d=>`${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`;
+const hm=d=>`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+const link=u=>u.startsWith('a')?`${U}index.php?option=com_acymailing&ctrl=url&subid=&urlid=${u.slice(1).split('.')[0]}&mailid=${u.split('.')[1]}`:U+u;
+const clean=t=>{for(let k=0;k<3;k++){const m=t.match(/^(.{0,42}?)\s[-–]\s(.+)$/);if(m&&/\d/.test(m[1])&&!/[a-záéíóú]/i.test(m[1].replace(/del|hasta|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|\by\b|h\b/gi,'')))t=m[2];else break}return t};
+const y4=y=>y?(y.length==2?2000+ +y:+y):0;
+
+// plazos: busca fechas en el texto y elige la próxima
+const MRX=MES.join('|');
+function deadline(t,ref){
+ if(!/plazo|hasta|l[ií]mite|fin |matr[ií]cula|inscripci|solicitud/i.test(t))return null;
+ const ds=[];let m;const r1=/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/g;
+ while(m=r1.exec(t))ds.push(new Date(y4(m[3]),m[2]-1,+m[1]));
+ const r2=new RegExp(`(\\d{1,2}) de (${MRX})(?: de (\\d{4}))?`,'gi');
+ while(m=r2.exec(t)){const mo=MES.indexOf(m[2].toLowerCase());let y=+m[3]||ref.getFullYear();let d=new Date(y,mo,+m[1]);if(!m[3]&&d<ref-60*864e5)d=new Date(y+1,mo,+m[1]);ds.push(d)}
+ if(!ds.length)return null;ds.sort((a,b)=>a-b);
+ return ds.find(d=>key(d)>=TODAY)||ds[ds.length-1];
+}
+
+let B,S,I,CATS,EV,state={grp:'',day:null,onlyNew:true,ym:null,sel:null,cats:new Set(),q:''};
+try{const o=JSON.parse(localStorage.getItem('uco-visor')||'{}');if(o.cats)state.cats=new Set(o.cats);if(o.onlyNew===false)state.onlyNew=false}catch(e){}
+const save=()=>{try{localStorage.setItem('uco-visor',JSON.stringify({cats:[...state.cats],onlyNew:state.onlyNew}))}catch(e){}};
+
+function prepEvents(raw){
+ return raw.map(([id,t,c,s,e,l])=>{
+  let st=pd(s),en=e?pd(e):null;
+  if(e&&e.length==8)en=new Date(en-864e5);
+  const m=t.match(/^(?:Del\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\s*-\s*(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if(m){const ye=y4(m[6]);const ys=m[3]?y4(m[3]):(+m[2]>+m[5]?ye-1:ye);st=new Date(ys,m[2]-1,+m[1]);en=new Date(ye,m[5]-1,+m[4])}
+  const m2=!m&&t.match(/^(\d{1,2})\s*-\s*(\d{1,2})\/(\d{1,2})\/(\d{2,4})\s[-–]/);
+  if(m2){const ye=y4(m2[4]);st=new Date(ye,m2[3]-1,+m2[1]);en=new Date(ye,m2[3]-1,+m2[2])}
+  const h=t.match(/^Hasta (\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(h)en=new Date(y4(h[3]),h[2]-1,+h[1]);
+  if(!en||en<st)en=new Date(st);
+  const allDay=s.length==8||!!m||!!m2;
+  const sd=new Date(st.getFullYear(),st.getMonth(),st.getDate()),ed=new Date(en.getFullYear(),en.getMonth(),en.getDate());
+  return{id,t:clean(t),raw:t,c,g:grpOf(c,t),st,en,sd,ed,l,allDay,long:(ed-sd)/864e5>=3}
+ }).sort((a,b)=>a.st-b.st);
+}
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+
+function view(){const h=location.hash.slice(1)||'boletin';if(h.startsWith('agenda')){state.grp=h=='agenda-cultura'?'cul':h=='agenda-academica'?'aca':'';return'agenda'}return h}
+function render(){
+ const v=state.q?'buscar':view();
+ document.querySelectorAll('header nav a').forEach(a=>a.dataset.v==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#daysbar').hidden=v!='boletin';
+ ({boletin:rBol,agenda:rAg,plazos:rPz,buscar:rQ}[v]||rBol)();
+}
+
+/* ---------- Boletín ---------- */
+function chips(){
+ $('#chips').innerHTML=B.map(b=>{const d=pd(b.d);return`<button data-d="${b.d}" aria-pressed="${b.d==state.day}">${DIA[d.getDay()].slice(0,3)}<b>${d.getDate()}</b>${MES[d.getMonth()].slice(0,3)}</button>`}).join('');
+}
+function itemRow(it,D){
+ const isNew=it.f==D,dl=it.dl;
+ const side=dl?`<span class="dl">Cierra ${fmt(dl)}</span>`:'';
+ return`<a class="it" href="${esc(link(it.u))}" target="_blank" rel="noopener"><span class="t">${esc(it.t)}</span><span class="m">${isNew?'<span class="tag">Nuevo</span>':`<span class="tag old">Desde el ${fmt(pd(it.f))}</span>`}<span>${esc(S[it.s])}</span></span>${side?`<span class="side">${side}</span>`:''}</a>`;
+}
+function rBol(){
+ const D=state.day,dd=pd(D);
+ const inB=I.filter(i=>i.f<=D&&i.l>=D);
+ const nNew=inB.filter(i=>i.f==D).length;
+ const heads=inB.filter(i=>i.s==0&&i.d&&i.f==D);
+ const otherHeads=inB.filter(i=>i.s==0&&!heads.includes(i));
+ const grp=GROUPS.map(g=>{
+  let all=inB.filter(i=>g.s.includes(i.s)||(g.n=='Noticias'&&otherHeads.includes(i)));
+  const shown=state.onlyNew?all.filter(i=>i.f==D):all;const hid=all.length-shown.length;
+  if(!all.length)return'';
+  return`<section class="grp"><h2>${g.n} <span>${shown.length}${hid?` de ${all.length}`:''}</span></h2>${shown.map(i=>itemRow(i,D)).join('')||'<p class="hidden-note">Nada nuevo hoy en este apartado.</p>'}${hid?`<p class="hidden-note">${hid} ${hid==1?'aviso sigue':'avisos siguen'} publicándose desde días anteriores. <button data-all>Mostrar todo</button></p>`:''}</section>`}).join('');
+ // agenda próximos 7 días desde el día del boletín
+ const lim=new Date(dd);lim.setDate(lim.getDate()+7);
+ const up=g=>EV.filter(e=>!e.long&&e.g==g&&e.sd>=dd&&e.sd<lim).slice(0,5);
+ const run=EV.filter(e=>e.long&&e.g=='cul'&&e.sd<=dd&&e.ed>=dd);
+ const pz=I.filter(i=>i.dl&&i.l>=D&&key(i.dl)>=key(dd)).sort((a,b)=>a.dl-b.dl).slice(0,5);
+ app.innerHTML=`
+ <section class="lead"><div class="wrap">
+  <div class="datehead"><h1>${DIA[dd.getDay()][0].toUpperCase()+DIA[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]}</h1>
+  <p><b>${nNew} novedades</b> en este boletín · ${inB.length-nNew} avisos que se repiten de días anteriores · <a href="${U}boletines" target="_blank" rel="noopener">ver el original</a></p></div>
+  ${heads.length?`<div class="heads">${heads.map(h=>`<a class="hcard" href="${esc(link(h.u))}" target="_blank" rel="noopener"><h2>${esc(h.t)}</h2><p>${esc(h.d)}</p><span class="more">Leer la noticia →</span></a>`).join('')}</div>`:''}
+ </div></section>
+ <div class="wrap cols"><div>${grp}</div>
+ <aside>
+  <div class="box dark"><h3>Próximos 7 días</h3>${['cul','aca'].map(g=>`<p class="gh" style="--g:${GC[g]}">${GN[g]}</p>${up(g).map(evMini).join('')||'<p style="font-size:14px;opacity:.75">Sin actividades.</p>'}<a class="go" href="#agenda-${GS[g]}" data-goto="${key(dd)}">Agenda ${g=='cul'?'cultural':'académica y científica'} →</a>`).join('')}</div>
+  ${run.length?`<div class="box"><h3>Exposiciones y cultura en curso</h3>${run.map(e=>`<a class="ev" href="${U}agenda/eventodetalle/${e.id}/-" target="_blank" rel="noopener"><span class="dbox" style="background:${GC.cul};color:#fff">${e.ed.getDate()}<small>${MES[e.ed.getMonth()].slice(0,3)}</small></span><span><b>${esc(e.t)}</b><span>Hasta el ${fmt(e.ed)}</span></span></a>`).join('')}</div>`:''}
+  ${pz.length?`<div class="box"><h3>Plazos que cierran pronto</h3>${pz.map(i=>`<a class="ev" href="${esc(link(i.u))}" target="_blank" rel="noopener"><span class="dbox">${i.dl.getDate()}<small>${MES[i.dl.getMonth()].slice(0,3)}</small></span><span><b>${esc(i.t)}</b></span></a>`).join('')}<a class="go" href="#plazos">Todos los plazos →</a></div>`:''}
+ </aside></div>`;
+}
+const evMini=e=>`<a class="ev" href="${U}agenda/eventodetalle/${e.id}/-" target="_blank" rel="noopener"><span class="dbox" style="background:${GC[e.g]};color:#fff">${e.sd.getDate()}<small>${DIA[e.sd.getDay()].slice(0,3)}</small></span><span><b>${esc(e.t)}</b><span>${e.allDay?'':hm(e.st)+' · '}${esc(e.l||CATS[e.c])}</span></span></a>`;
+
+/* ---------- Agenda ---------- */
+function rAg(){
+ const [y,m]=state.ym;const first=new Date(y,m,1),last=new Date(y,m+1,0);
+ const inMonth=EV.filter(e=>e.sd<=last&&e.ed>=first);
+ const cnt=g=>inMonth.filter(e=>!g||e.g==g).length;
+ const pool=inMonth.filter(e=>!state.grp||e.g==state.grp);
+ const catsHere=[...new Set(pool.map(e=>e.c))].sort((a,b)=>a-b);
+ const vis=e=>(!state.grp||e.g==state.grp)&&(!state.cats.size||state.cats.has(e.c));
+ const evs=EV.filter(vis);
+ const long=evs.filter(e=>e.long&&e.sd<=last&&e.ed>=first);
+ const span=last-first+864e5;
+ const pos=d=>Math.max(0,Math.min(100,(d-first)/span*100));
+ const start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+ const cells=[];for(let d=new Date(start);cells.length<42;d.setDate(d.getDate()+1)){cells.push(new Date(d));if(cells.length%7==0&&d>=last)break}
+ const onDay=d=>evs.filter(e=>!e.long&&e.sd<=d&&e.ed>=d);
+ const sel=state.sel&&pd(String(state.sel));
+ const selEv=sel?evs.filter(e=>e.sd<=sel&&e.ed>=sel).sort((a,b)=>a.long-b.long||a.st-b.st):[];
+ const groups=state.grp?[state.grp]:['cul','aca'];
+ const lrow=e=>`<a class="lrow" href="${U}agenda/eventodetalle/${e.id}/-" target="_blank" rel="noopener"><span class="lt">${esc(e.t)}</span><span class="track"><b style="--c:${GC[e.g]};left:${pos(e.sd)}%;width:${Math.max(4,pos(new Date(+e.ed+864e5))-pos(e.sd))}%">${fmt(e.sd)} – ${fmt(e.ed)}</b>${first<=now&&now<=last?`<i class="now" style="left:${pos(now)}%"></i>`:''}</span></a>`;
+ const seg=[['','Toda la agenda','agenda','var(--ink)'],['cul','Cultura','agenda-cultura',GC.cul],['aca','Académica y científica','agenda-academica',GC.aca]];
+ app.innerHTML=`
+ <section class="cal-head"><div class="wrap">
+  <h1>${state.grp?`<span style="color:${GC[state.grp]}">${GN[state.grp]}</span><br>`:''}${MES[m]} ${y}</h1>
+  <span class="mnav"><button class="btn" data-mv="-1" aria-label="Mes anterior">←</button> <button class="btn" data-mv="0">Hoy</button> <button class="btn" data-mv="1" aria-label="Mes siguiente">→</button></span>
+ </div></section>
+ <div class="wrap">
+  <nav class="seg" aria-label="Tipo de agenda">${seg.map(([g,n,h,c])=>`<a href="#${h}" style="--g:${c}" aria-current="${state.grp==g}"><span>${g?'<span class="sw"></span>':''}${n}</span><small>${cnt(g)} este mes</small></a>`).join('')}</nav>
+  ${catsHere.length>1?`<div class="cats" role="group" aria-label="Filtrar por tipo"><span>Filtrar:</span>${catsHere.map(i=>`<button data-cat="${i}" aria-pressed="${state.cats.has(i)}">${esc(CATS[i])}</button>`).join('')}</div>`:''}
+  ${long.length?`<section class="long"><h2>Exposiciones, cursos y programas de varias semanas</h2>${groups.map(g=>{const r=long.filter(e=>e.g==g);return r.length?`${state.grp?'':`<p class="gh" style="--g:${GC[g]}">${GN[g]}</p>`}${r.map(lrow).join('')}`:''}).join('')}</section>`:''}
+  <div class="grid">${['lun','mar','mié','jue','vie','sáb','dom'].map(w=>`<div class="wd">${w}</div>`).join('')}
+  ${cells.map(d=>{const es=onDay(d).sort((a,b)=>(a.g>b.g)-(a.g<b.g)||a.st-b.st),k=key(d);return`<button class="cell${d.getMonth()!=m?' out':''}${k==TODAY?' today':''}" data-day="${k}" aria-pressed="${k==state.sel}" aria-label="${d.getDate()} de ${MES[d.getMonth()]}, ${es.length} actividades"><span class="n">${d.getDate()}</span>${es.slice(0,3).map(e=>`<span class="e" style="--c:${GC[e.g]}">${e.allDay?'':hm(e.st)+' '}${esc(e.t)}</span>`).join('')}${es.length>3?`<span class="x">+${es.length-3} más</span>`:''}<span class="dots">${es.map(e=>`<i style="--c:${GC[e.g]}"></i>`).join('')}</span></button>`}).join('')}
+  </div>
+  <section class="dayp" id="dayp">${sel?`<h2>${DIA[sel.getDay()]} ${sel.getDate()} de ${MES[sel.getMonth()]} · ${selEv.length} ${selEv.length==1?'actividad':'actividades'}</h2>${selEv.length?`<div class="cols2">${groups.map(g=>{const r=selEv.filter(e=>e.g==g);return`<div>${state.grp?'':`<p class="gh" style="--g:${GC[g]}">${GN[g]} · ${r.length}</p>`}${r.map(evCard).join('')||'<p style="color:var(--mut);font-size:14px">Nada este día.</p>'}</div>`}).join('')}</div>`:'<p>No hay actividades este día con los filtros elegidos.</p>'}`:'<h2>Pulsa un día para ver sus actividades</h2>'}</section>
+ </div>`;
+}
+const evCard=e=>`<article class="evc" style="--c:${GC[e.g]}"><div class="hr">${e.long?`<small>hasta</small>${fmt(e.ed)}`:e.allDay?'Todo el día':hm(e.st)}</div><div><span class="pill">${esc(GN[e.g])} · ${esc(CATS[e.c])}</span><h3>${esc(e.t)}</h3>${e.l?`<p>${esc(e.l)}</p>`:''}${e.long?`<p>Del ${fmt(e.sd)} al ${fmt(e.ed)}</p>`:''}<div class="lk"><a href="${U}agenda/eventodetalle/${e.id}/-" target="_blank" rel="noopener">Ver en la agenda UCO</a><a href="${U}agenda/icals.icalevent/-?tmpl=component&evid=${e.id}&icf=1" target="_blank" rel="noopener">Añadir a mi calendario</a></div></div></article>`;
+
+/* ---------- Plazos ---------- */
+function rPz(){
+ const latest=B[0].d;
+ const list=I.filter(i=>i.dl).sort((a,b)=>a.dl-b.dl);
+ const days=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ const bands=[['Cierran esta semana',x=>x>=0&&x<=7],['En las próximas semanas',x=>x>7&&x<=45],['Más adelante',x=>x>45],['Cerrados recientemente',x=>x<0]];
+ app.innerHTML=`<section class="pz-head"><div class="wrap"><h1>Plazos abiertos</h1><p>Convocatorias, ayudas, inscripciones y encuestas de los boletines, ordenadas por la fecha de cierre que aparece en su texto. Comprueba siempre la fecha en la convocatoria original.</p></div></section>
+ <div class="wrap pz">${bands.map(([n,f])=>{const rows=list.filter(i=>f(days(i.dl)));if(!rows.length)return'';return`<h2>${n}</h2>${rows.map(i=>{const x=days(i.dl);return`<a class="prow${x<0?' past':x<=7?' soon':''}" href="${esc(link(i.u))}" target="_blank" rel="noopener"><span class="dbox">${i.dl.getDate()}<small>${MES[i.dl.getMonth()].slice(0,3)} ${i.dl.getFullYear()!=now.getFullYear()?String(i.dl.getFullYear()).slice(2):''}</small></span><span><span class="t">${esc(i.t)}</span><br><span class="m">${esc(S[i.s])} · en el boletín desde el ${fmt(pd(i.f))}${i.l<latest?' · ya no aparece':''}</span></span><span class="lw"><span class="left">${x<0?`Cerró hace ${-x} d`:x==0?'Cierra hoy':x==1?'Queda 1 día':`Quedan ${x} días`}</span>${x>=0?`<span class="bar"><i style="width:${Math.max(3,100-Math.min(100,x/60*100))}%"></i></span>`:''}</span></a>`}).join('')}`}).join('')}</div>`;
+}
+
+/* ---------- Búsqueda ---------- */
+function rQ(){
+ const n=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const w=n(state.q).split(/\s+/).filter(Boolean);
+ const hit=s=>{const t=n(s);return w.every(x=>t.includes(x))};
+ const it=I.filter(i=>hit(i.t+' '+(i.d||''))).sort((a,b)=>b.l-a.l);
+ const ev=EV.filter(e=>hit(e.raw+' '+e.l));
+ app.innerHTML=`<section class="pz-head"><div class="wrap"><h1>“${esc(state.q)}”</h1><p>${it.length} avisos en los boletines · ${ev.length} actividades en la agenda</p></div></section>
+ <div class="wrap pz">${ev.length?`<h2>Agenda</h2>${ev.map(evCard).join('')}`:''}${it.length?`<h2>Boletines</h2>${it.map(i=>itemRow(i,i.l)).join('')}`:''}</div>`;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.d){state.day=t.dataset.d;chips();rBol();return}
+ if(t.hasAttribute('data-all')){state.onlyNew=false;$('#onlynew').checked=false;save();rBol();return}
+ if(t.dataset.goto){const d=pd(t.dataset.goto);state.ym=[d.getFullYear(),d.getMonth()];state.sel=+t.dataset.goto}
+ if(t.dataset.mv!=null){const v=+t.dataset.mv;if(!v){state.ym=[now.getFullYear(),now.getMonth()];state.sel=TODAY}else{const d=new Date(state.ym[0],state.ym[1]+v,1);state.ym=[d.getFullYear(),d.getMonth()]}rAg();return}
+ if(t.dataset.cat!=null){const c=+t.dataset.cat;state.cats.has(c)?state.cats.delete(c):state.cats.add(c);save();rAg();return}
+ if(t.dataset.day){state.sel=+t.dataset.day;rAg();document.getElementById('dayp').scrollIntoView({behavior:'smooth',block:'start'});return}
+});
+$('#onlynew').addEventListener('change',e=>{state.onlyNew=e.target.checked;save();rBol()});
+$('#q').addEventListener('input',e=>{state.q=e.target.value.trim();render()});
+window.addEventListener('hashchange',()=>{state.cats=new Set();state.q='';$('#q').value='';render();scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(view()!='agenda'||e.target.matches('input'))return;if(e.key=='ArrowLeft'||e.key=='ArrowRight'){const d=new Date(state.ym[0],state.ym[1]+(e.key=='ArrowLeft'?-1:1),1);state.ym=[d.getFullYear(),d.getMonth()];rAg()}});
+
+Promise.all([fetch('boletines.json').then(r=>r.json()),fetch('eventos.json').then(r=>r.json())]).then(([bj,ej])=>{
+ if(bj.actualizado){const a=new Date(bj.actualizado);$('#act').textContent=`Se actualiza cada día. Última actualización: ${a.getDate()} de ${MES[a.getMonth()]} de ${a.getFullYear()}, ${hm(a)}.`}
+ B=bj.b.map(x=>({d:x.split(':')[0],id:x.split(':')[1]}));S=bj.secs;CATS=ej.cats;
+ I=bj.i.map(([s,t,u,f,l,d])=>({s,t,u,f,l,d}));
+ I.forEach(i=>{i.dl=i.s==2?null:deadline(i.t,pd(i.f))});
+ EV=prepEvents(ej.ev);
+ state.day=B[0].d;$('#onlynew').checked=state.onlyNew;
+ state.ym=[now.getFullYear(),now.getMonth()];state.sel=TODAY;
+ chips();render();
+}).catch(err=>{app.innerHTML=`<div class="wrap" style="padding:40px 20px"><p>No se pudieron cargar los datos (${esc(err.message)}).</p></div>`});
+}
+</script>
+</body>
+</html>
