@@ -368,7 +368,7 @@ $('#q').addEventListener('input',e=>{state.q=e.target.value.trim();render()});
 window.addEventListener('hashchange',()=>{state.cats=new Set();state.q='';$('#q').value='';render();scrollTo(0,0)});
 document.addEventListener('keydown',e=>{if(view()!='agenda'||e.target.matches('input'))return;if(e.key=='ArrowLeft'||e.key=='ArrowRight'){const d=new Date(state.ym[0],state.ym[1]+(e.key=='ArrowLeft'?-1:1),1);state.ym=[d.getFullYear(),d.getMonth()];rAg()}});
 
-Promise.all([fetch('boletines.json').then(r=>r.json()),fetch('eventos.json').then(r=>r.json())]).then(([bj,ej])=>{
+Promise.all([fetch('boletines.json',{cache:'no-cache'}).then(r=>r.json()),fetch('eventos.json',{cache:'no-cache'}).then(r=>r.json())]).then(([bj,ej])=>{
  if(bj.actualizado){const a=new Date(bj.actualizado);$('#act').textContent=`Se actualiza cada día. Última actualización: ${a.getDate()} de ${MES[a.getMonth()]} de ${a.getFullYear()}, ${hm(a)}.`}
  B=bj.b.map(x=>({d:x.split(':')[0],id:x.split(':')[1]}));S=bj.secs;CATS=ej.cats;
  I=bj.i.map(([s,t,u,f,l,d,im])=>({s,t,u,f,l,d,im}));
