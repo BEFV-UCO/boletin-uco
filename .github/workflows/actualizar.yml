@@ -1,11 +1,12 @@
 name: Actualizar boletines
 
-# Dos veces al día, por la mañana (cuando ya se ha enviado el boletín) y a primera hora
-# de la tarde. GitHub usa hora UTC: 08:40 y 13:40 UTC son las 09:40 y 14:40 en invierno
-# y las 10:40 y 15:40 en verano (hora de Córdoba).
+# Cada hora de 7:00 a 15:00 (hora de Córdoba en invierno; una hora más en verano) se mira el
+# RSS de boletines. Mientras no haya boletín nuevo, no se hace nada más. Cuando aparece, se
+# guarda, se actualiza la agenda y se publica la web; ese día ya no se vuelve a consultar el RSS.
+# En la comprobación de las 15:00 se refresca la agenda aunque no haya habido boletín.
 on:
   schedule:
-    - cron: "40 8,13 * * *"
+    - cron: "10 6-14 * * *"
   workflow_dispatch:         # botón «Run workflow» para actualizar a mano
   push:
     branches: [main]
@@ -34,12 +35,19 @@ jobs:
       - name: Comprobar los lectores
         run: python -m unittest discover tests
 
-      - name: Descargar boletines y agenda, y generar la web
+      - name: Comprobar el RSS y, si hay novedades, actualizar
+        id: actualizar
         env:
           TZ: Europe/Madrid
-        run: python boletines_uco.py
+        run: |
+          case "${{ github.event_name }}" in
+            schedule)          python boletines_uco.py ;;
+            workflow_dispatch) python boletines_uco.py --forzar ;;
+            *)                 python boletines_uco.py --sin-red ;;   # cambio en el código
+          esac
 
       - name: Guardar los datos descargados
+        if: steps.actualizar.outputs.cambios == 'si'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -48,11 +56,15 @@ jobs:
           git push
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.actualizar.outputs.cambios == 'si'
         with:
           path: sitio
+    outputs:
+      cambios: ${{ steps.actualizar.outputs.cambios }}
 
   publicar:
     needs: generar
+    if: needs.generar.outputs.cambios == 'si'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

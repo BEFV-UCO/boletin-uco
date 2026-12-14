@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """
 Visor del Boletín de Novedades de la UCO
-Departamento de Botánica, Ecología y Fisiología Vegetal (UCO)
 
-Descarga los boletines diarios publicados en
-https://www.uco.es/servicios/actualidad/boletines y las actividades de la agenda
-(https://www.uco.es/servicios/actualidad/agenda), los guarda en data/ y genera la
+Lee el RSS de los boletines diarios (https://www.uco.es/servicios/actualidad/boletines),
+que trae los 20 últimos boletines completos, y las actividades de la agenda
+(https://www.uco.es/servicios/actualidad/agenda); los guarda en data/ y genera la
 web estática en sitio/ a partir de plantilla.html.
 
 Solo usa la biblioteca estándar de Python (3.9 o posterior).
 
 Uso:
-    python boletines_uco.py                # actualización normal
-    python boletines_uco.py --paginas 3    # carga inicial: 3 páginas de 20 boletines
+    python boletines_uco.py                # comprueba el RSS; si hay boletín nuevo, actualiza todo
+    python boletines_uco.py --forzar       # actualiza la agenda y la web aunque no haya boletín nuevo
+    python boletines_uco.py --paginas 3    # recupera boletines antiguos del archivo (20 por página)
     python boletines_uco.py --sin-red      # solo regenera la web con los datos guardados
+
+Escribe «cambios=si» o «cambios=no» en $GITHUB_OUTPUT para que el flujo de GitHub
+sepa si tiene que guardar y publicar.
 """
 from __future__ import annotations
 
@@ -21,23 +24,28 @@ import argparse
 import datetime as dt
 import html
 import json
+import os
 import re
 import shutil
 import sys
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
 BASE = "https://www.uco.es/servicios/actualidad/"
 URL_ARCHIVO = BASE + "boletines"
-UA = "VisorBoletinUCO-DptoBotanica/1.0 (+https://befv-uco.github.io/boletin-uco/)"
+URL_RSS = BASE + "boletines?format=feed&type=rss"
+UA = "VisorBoletinUCO/1.0 (+https://befv-uco.github.io/boletin-uco/)"
 PAUSA_S = 1.0           # pausa entre peticiones, para no cargar el servidor de la UCO
 TIMEOUT_S = 30
 
 RAIZ = Path(__file__).resolve().parent
 DIR_BOLETINES = RAIZ / "data" / "boletines"
 F_AGENDA = RAIZ / "data" / "agenda.json"
+F_ESTADO = RAIZ / "data" / "estado.json"
+HORA_ULTIMA_COMPROBACION = 14  # a partir de esta hora se refresca la agenda aunque no haya boletín
 PLANTILLA = RAIZ / "plantilla.html"
 SITIO = RAIZ / "sitio"
 
@@ -102,6 +110,22 @@ def leer_archivo(html_archivo: str) -> list[dict]:
         fecha = dt.date(int(f[3]), MESES.index(f[2].lower()) + 1, int(f[1]))
         url = "https://www.uco.es" + html.unescape(m["url"]).split("?")[0] + "?tmpl=component"
         salida.append({"id": int(m["id"]), "url": url, "fecha": fecha.isoformat(), "titulo": titulo})
+    return salida
+
+
+def leer_rss(xml_rss: str) -> list[dict]:
+    """Devuelve [{id, url, fecha, titulo, html}] de los boletines del RSS."""
+    salida = []
+    for item in ET.fromstring(xml_rss.encode("utf-8")).iter("item"):
+        titulo = (item.findtext("title") or "").strip()
+        enlace = (item.findtext("link") or "").strip()
+        m = re.search(r"mailid-(\d+)", enlace)
+        f = RX_FECHA_TITULO.search(titulo)
+        if not m or not f or f[2].lower() not in MESES:
+            continue
+        fecha = dt.date(int(f[3]), MESES.index(f[2].lower()) + 1, int(f[1]))
+        salida.append({"id": int(m[1]), "url": enlace, "fecha": fecha.isoformat(), "titulo": titulo,
+                       "html": item.findtext("description") or ""})
     return salida
 
 
@@ -246,25 +270,46 @@ def fecha_ev(s: str) -> dt.date:
 
 
 # ------------------------------------------------------------------ actualización
-def actualizar_boletines(paginas: int) -> int:
+def guardar_boletin(b: dict, html_boletin: str) -> bool:
+    destino = DIR_BOLETINES / f"{b['fecha']}_{b['id']}.json"
+    if destino.exists():
+        return False
+    items = leer_boletin(html_boletin)
+    if not items:
+        print(f"  aviso: boletín {b['id']} ({b['fecha']}) sin elementos", file=sys.stderr)
+        return False
+    datos = {k: b[k] for k in ("id", "url", "fecha", "titulo")}
+    destino.write_text(json.dumps({**datos, "items": items}, ensure_ascii=False, indent=1), "utf-8")
+    print(f"  boletín {b['fecha']} ({len(items)} elementos)")
+    return True
+
+
+def ya_guardados() -> set[int]:
+    return {int(f.stem.split("_")[1]) for f in DIR_BOLETINES.glob("*_*.json")}
+
+
+def boletines_rss() -> int:
+    """Lee el RSS (20 últimos boletines completos) y guarda los que falten."""
     DIR_BOLETINES.mkdir(parents=True, exist_ok=True)
-    nuevos = 0
+    lista = leer_rss(descargar(URL_RSS))
+    if not lista:
+        raise RuntimeError("El RSS no trae ningún boletín: ¿ha cambiado la página?")
+    guardados = ya_guardados()
+    return sum(guardar_boletin(b, b["html"]) for b in lista if b["id"] not in guardados)
+
+
+def boletines_archivo(paginas: int) -> int:
+    """Recupera boletines antiguos del archivo, uno a uno (solo para cargas iniciales)."""
+    DIR_BOLETINES.mkdir(parents=True, exist_ok=True)
+    nuevos, guardados = 0, ya_guardados()
     for p in range(paginas):
         url = URL_ARCHIVO + (f"?limitstart={20 * p}" if p else "")
         lista = leer_archivo(descargar(url))
         if not lista:
             raise RuntimeError("No se encontró ningún boletín en el archivo: ¿ha cambiado la página?")
         for b in lista:
-            destino = DIR_BOLETINES / f"{b['fecha']}_{b['id']}.json"
-            if destino.exists():
-                continue
-            items = leer_boletin(descargar(b["url"]))
-            if not items:
-                print(f"  aviso: boletín {b['id']} ({b['fecha']}) sin elementos", file=sys.stderr)
-                continue
-            destino.write_text(json.dumps({**b, "items": items}, ensure_ascii=False, indent=1), "utf-8")
-            nuevos += 1
-            print(f"  boletín {b['fecha']} ({len(items)} elementos)")
+            if b["id"] not in guardados:
+                nuevos += guardar_boletin(b, descargar(b["url"]))
     return nuevos
 
 
@@ -365,22 +410,62 @@ def generar_web(ref: dt.date) -> None:
     print(f"  web: {len(boletines)} boletines, {len(items)} avisos, {len(evs)} actividades")
 
 
+def leer_estado() -> dict:
+    return json.loads(F_ESTADO.read_text("utf-8")) if F_ESTADO.exists() else {}
+
+
+def avisar_github(cambios: bool) -> None:
+    salida = os.environ.get("GITHUB_OUTPUT")
+    if salida:
+        with open(salida, "a", encoding="utf-8") as f:
+            f.write(f"cambios={'si' if cambios else 'no'}\n")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--paginas", type=int, default=1, help="páginas del archivo (20 boletines cada una)")
+    ap.add_argument("--forzar", action="store_true", help="actualizar agenda y web aunque no haya boletín nuevo")
+    ap.add_argument("--paginas", type=int, default=0, help="recuperar boletines antiguos del archivo")
     ap.add_argument("--sin-red", action="store_true", help="no descargar nada; solo generar la web")
     args = ap.parse_args(argv)
-    ref = hoy()
-    if not args.sin_red:
-        paginas = args.paginas
-        if not any(DIR_BOLETINES.glob("*.json")):
-            paginas = max(paginas, 3)         # primera vez: se cargan unas semanas
-        print("Boletines:")
-        actualizar_boletines(paginas)
+    ahora = dt.datetime.now()
+    ref = ahora.date()
+    estado = leer_estado()
+
+    if args.sin_red:
+        generar_web(ref)
+        avisar_github(True)
+        return 0
+
+    nuevos = 0
+    primera_vez = not any(DIR_BOLETINES.glob("*_*.json"))
+    hay_de_hoy = any(DIR_BOLETINES.glob(f"{ref.isoformat()}_*.json"))
+    if hay_de_hoy and not (args.forzar or args.paginas):
+        print("Ya está el boletín de hoy: no se consulta el RSS.")
+    else:
+        print("Boletines (RSS):")
+        nuevos += boletines_rss()
+    if args.paginas or primera_vez:
+        print("Boletines (archivo):")
+        nuevos += boletines_archivo(max(args.paginas, 2))
+    print(f"  {nuevos} boletines nuevos")
+
+    agenda_hoy = estado.get("agenda") == ref.isoformat()
+    refrescar_agenda = args.forzar or nuevos > 0 or primera_vez or \
+        (not agenda_hoy and ahora.hour >= HORA_ULTIMA_COMPROBACION)
+    if refrescar_agenda:
         print("Agenda:")
         actualizar_agenda(ref)
-    print("Web:")
-    generar_web(ref)
+        estado["agenda"] = ref.isoformat()
+
+    cambios = nuevos > 0 or refrescar_agenda
+    if cambios:
+        estado["actualizado"] = ahora.strftime("%Y-%m-%dT%H:%M")
+        F_ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1), "utf-8")
+        print("Web:")
+        generar_web(ref)
+    else:
+        print("Sin cambios: no se regenera la web.")
+    avisar_github(cambios)
     return 0
 
 

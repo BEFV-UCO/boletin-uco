@@ -4,11 +4,11 @@
 
 Presenta de forma más legible el [Boletín de Novedades](https://www.uco.es/servicios/actualidad/boletines)
 diario de la Universidad de Córdoba y su [Agenda](https://www.uco.es/servicios/actualidad/agenda).
-Lo mantiene el Departamento de Botánica, Ecología y Fisiología Vegetal. **No es una publicación
-oficial de la UCO**: toda la información sale de esas dos páginas públicas, y cada elemento
+**No es una publicación oficial de la UCO**: toda la información sale de esas dos páginas públicas, y cada elemento
 enlaza a su original.
 
-Se actualiza **dos veces al día** (hacia las 9:40 y las 14:40 en invierno; una hora más tarde en verano).
+Se actualiza **en cuanto sale cada boletín**: cada hora, de 7:00 a 15:00 (una hora más tarde en verano),
+se mira el RSS de la UCO, y la web se regenera cuando aparece un boletín nuevo.
 
 - **Boletín:** cada día, con las noticias destacadas arriba y los avisos agrupados por tema.
   Por defecto solo muestra lo nuevo; lo que se repite de días anteriores queda plegado.
@@ -22,15 +22,17 @@ Se actualiza **dos veces al día** (hacia las 9:40 y las 14:40 en invierno; una 
 
 ## Cómo funciona
 
-1. `boletines_uco.py` lee el archivo de boletines y descarga los que aún no tiene. Cada boletín
-   se guarda una sola vez en `data/boletines/` (no cambian después de enviarse).
-2. Consulta la agenda del mes anterior, el actual y los 4 siguientes, y descarga el iCal de cada
+1. `boletines_uco.py` lee el [RSS de boletines](https://www.uco.es/servicios/actualidad/boletines?format=feed&type=rss),
+   que trae los 20 últimos boletines completos, y guarda los que aún no tiene en `data/boletines/`
+   (un boletín no cambia después de enviarse). Si no hay boletín nuevo, no hace nada más.
+   Cuando ya tiene el boletín del día, deja de consultar el RSS hasta el día siguiente.
+2. Cuando hay boletín nuevo (y, si no lo hay, en la comprobación de las 15:00), consulta la agenda del mes anterior, el actual y los 4 siguientes, y descarga el iCal de cada
    actividad nueva o que aún no ha terminado. Se guarda en `data/agenda.json`. Las actividades
    futuras que desaparecen de la agenda (anuladas) se borran.
 3. Genera la web en `sitio/` con los últimos 45 días de boletines, y GitHub la publica.
 
 Entre petición y petición a la web de la UCO hay una pausa de 1 segundo, y solo se descarga
-lo que falta.
+lo que falta. La primera ejecución recupera además los 40 últimos boletines del archivo.
 
 ## Clasificación Cultura / Académica y científica
 
@@ -49,7 +51,9 @@ Para cambiar dónde cae una actividad, añade o quita palabras en esas dos lista
 
 ## Mantenimiento
 
-- **Actualizar a mano:** pestaña *Actions* → «Actualizar boletines» → *Run workflow*.
+- **Actualizar a mano:** pestaña *Actions* → «Actualizar boletines» → *Run workflow*
+  (consulta el RSS y la agenda aunque ya esté el boletín del día).
+- **Recuperar boletines antiguos:** `python boletines_uco.py --paginas 5` (20 boletines por página).
 - **Probar en local:** `python boletines_uco.py` y abrir `sitio/index.html` con un servidor
   local (`python -m http.server -d sitio`). Con `--sin-red` solo regenera la web.
 - Si una actualización falla (por ejemplo, porque la UCO cambia el formato del boletín),
@@ -64,5 +68,6 @@ Para cambiar dónde cae una actividad, añade o quita palabras en esas dos lista
 | `plantilla.html` | La web: diseño, vistas y reglas de clasificación. |
 | `data/boletines/` | Un JSON por boletín descargado. |
 | `data/agenda.json` | Actividades de la agenda. |
+| `data/estado.json` | Última actualización de la agenda y de la web. |
 | `tests/` | Pruebas de los lectores con ejemplos reales recortados. |
 | `.github/workflows/actualizar.yml` | Ejecución programada y publicación en GitHub Pages. |

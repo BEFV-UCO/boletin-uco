@@ -42,6 +42,18 @@ class Pruebas(unittest.TestCase):
         self.assertNotIn("UCOcultura", aps)
         self.assertEqual(len(items), 8)
 
+    def test_rss(self):
+        cuerpo = (AQUI / "ejemplo_boletin.html").read_text("utf-8")
+        rss = ('<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>Actualidad</title>'
+               '<item><title>Boletín de Novedades - Lunes, 14 de Diciembre de 2026</title>'
+               '<link>https://www.uco.es/servicios/actualidad/boletines/listid-1-lista-para-el-boletin-completo/mailid-5031-boletin-general-nueva-imagen</link>'
+               f'<description><![CDATA[{cuerpo}]]></description><pubDate>Mon, 14 Dec 2026 10:45:03 +0100</pubDate></item>'
+               '</channel></rss>')
+        l = b.leer_rss(rss)
+        self.assertEqual(len(l), 1)
+        self.assertEqual((l[0]["id"], l[0]["fecha"]), (5031, "2026-12-14"))
+        self.assertEqual(len(b.leer_boletin(l[0]["html"])), 8)
+
     def test_ics(self):
         ev = b.leer_ics(ICS)
         self.assertEqual(ev["categoria"], "Exposiciones")
