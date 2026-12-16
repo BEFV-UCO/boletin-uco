@@ -9,7 +9,7 @@
  "19309": {
   "categoria": "Conferencias cursos y jornadas",
   "fin": "20270406",
-  "inicio": "20261216T100000",
+  "inicio": "20261223T100000",
   "lugar": "",
   "titulo": "18/01-05/04/27 - FUNDECOR: Curso semipresencial: Técnico en implantación de sistemas de producción sin residuos.. Preinscripción disponible"
  },
@@ -100,7 +100,7 @@
  "19582": {
   "categoria": "Exposiciones",
   "fin": "20270101",
-  "inicio": "20261221T090000",
+  "inicio": "20261223T090000",
   "lugar": "Sala de Exposiciones del Centro UCOCultura de la Universidad de Córdoba (Plaza de La Corredera s/n)",
   "titulo": "21/10 - 31/12/26 - UCOCultura: Obra invitada \"Díptico de los parques\" de la fotógrafa surcoreana AMI cedida de la colección privada de Manuel Marcos"
  },
@@ -310,7 +310,7 @@
  "19650": {
   "categoria": "Exposiciones",
   "fin": "20270104",
-  "inicio": "20261221T090000",
+  "inicio": "20261223T090000",
   "lugar": "Centro UCOCultura (Plaza de la Corredera, 40)",
   "titulo": "Hasta 03/01/27 - UCOCultura: Exposición de la colección de fotografías ganadoras del PBIFCPC"
  },
@@ -904,9 +904,9 @@
  },
  "19861": {
   "categoria": "Exposiciones",
-  "fin": "20270227T140000",
-  "inicio": "20261215T103000",
-  "lugar": "Archivo Histórico Provincial de Córdoba, C. Pompeyos, Córdoba, España",
+  "fin": "20270228",
+  "inicio": "20261215T100000",
+  "lugar": "Archivo Histórico Provincial de Córdoba, C. Pompeyos, Córdoba, España Capilla de los Escribanos",
   "titulo": "15/12/26 - 27/02/27 - Exposición \"Entre lanas y merinos. Una historia con Futuro\""
  },
  "19862": {
