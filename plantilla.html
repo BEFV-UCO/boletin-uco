@@ -288,12 +288,12 @@ function rBol(){
  </div></section>
  <div class="wrap cols"><div>${grp}</div>
  <aside>
-  <div class="box dark"><h3>Próximos 7 días</h3>${['cul','aca'].map(g=>`<p class="gh" style="--g:${GC[g]}">${GN[g]}</p>${up(g).map(evMini).join('')||'<p style="font-size:14px;opacity:.75">Sin actividades.</p>'}<a class="go" href="#agenda-${GS[g]}" data-goto="${key(dd)}">Agenda ${g=='cul'?'cultural':'académica y científica'} →</a>`).join('')}</div>
+  <div class="box dark"><h3>Próximos 7 días</h3>${['cul','aca'].map(g=>`<p class="gh" style="--g:${g=='aca'?'var(--ocre)':GC[g]}">${GN[g]}</p>${up(g).map(evMini).join('')||'<p style="font-size:14px;opacity:.75">Sin actividades.</p>'}<a class="go" href="#agenda-${GS[g]}" data-goto="${key(dd)}">Agenda ${g=='cul'?'cultural':'académica y científica'} →</a>`).join('')}</div>
   ${run.length?`<div class="box"><h3>Exposiciones y cultura en curso</h3>${run.map(e=>`<a class="ev" href="${U}agenda/eventodetalle/${e.id}/-" target="_blank" rel="noopener"><span class="dbox" style="background:${GC.cul};color:#fff">${e.ed.getDate()}<small>${MES[e.ed.getMonth()].slice(0,3)}</small></span><span><b>${esc(e.t)}</b><span>Hasta el ${fmt(e.ed)}</span></span></a>`).join('')}</div>`:''}
   ${pz.length?`<div class="box"><h3>Plazos que cierran pronto</h3>${pz.map(i=>`<a class="ev" href="${esc(link(i.u))}" target="_blank" rel="noopener"><span class="dbox">${i.dl.getDate()}<small>${MES[i.dl.getMonth()].slice(0,3)}</small></span><span><b>${esc(i.t)}</b></span></a>`).join('')}<a class="go" href="#plazos">Todos los plazos →</a></div>`:''}
  </aside></div>`;
 }
-const evMini=e=>`<a class="ev" href="${U}agenda/eventodetalle/${e.id}/-" target="_blank" rel="noopener"><span class="dbox" style="background:${GC[e.g]};color:#fff">${e.sd.getDate()}<small>${DIA[e.sd.getDay()].slice(0,3)}</small></span><span><b>${esc(e.t)}</b><span>${e.allDay?'':hm(e.st)+' · '}${esc(e.l||CATS[e.c])}</span></span></a>`;
+const evMini=e=>`<a class="ev" href="${U}agenda/eventodetalle/${e.id}/-" target="_blank" rel="noopener"><span class="dbox" style="${e.g=='aca'?'':`background:${GC.cul};color:#fff`}">${e.sd.getDate()}<small>${DIA[e.sd.getDay()].slice(0,3)}</small></span><span><b>${esc(e.t)}</b><span>${e.allDay?'':hm(e.st)+' · '}${esc(e.l||CATS[e.c])}</span></span></a>`;
 
 /* ---------- Agenda ---------- */
 function rAg(){
