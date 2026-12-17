@@ -9,7 +9,7 @@
  "19309": {
   "categoria": "Conferencias cursos y jornadas",
   "fin": "20270406",
-  "inicio": "20261223T100000",
+  "inicio": "20261216T100000",
   "lugar": "",
   "titulo": "18/01-05/04/27 - FUNDECOR: Curso semipresencial: Técnico en implantación de sistemas de producción sin residuos.. Preinscripción disponible"
  },
@@ -99,8 +99,8 @@
  },
  "19582": {
   "categoria": "Exposiciones",
-  "fin": "20270101",
-  "inicio": "20261223T090000",
+  "fin": "",
+  "inicio": "20261231T090000",
   "lugar": "Sala de Exposiciones del Centro UCOCultura de la Universidad de Córdoba (Plaza de La Corredera s/n)",
   "titulo": "21/10 - 31/12/26 - UCOCultura: Obra invitada \"Díptico de los parques\" de la fotógrafa surcoreana AMI cedida de la colección privada de Manuel Marcos"
  },
@@ -310,7 +310,7 @@
  "19650": {
   "categoria": "Exposiciones",
   "fin": "20270104",
-  "inicio": "20261223T090000",
+  "inicio": "20261224T090000",
   "lugar": "Centro UCOCultura (Plaza de la Corredera, 40)",
   "titulo": "Hasta 03/01/27 - UCOCultura: Exposición de la colección de fotografías ganadoras del PBIFCPC"
  },
@@ -331,7 +331,7 @@
  "19706": {
   "categoria": "Exposiciones",
   "fin": "20270227",
-  "inicio": "20261221T110000",
+  "inicio": "20261224T110000",
   "lugar": "",
   "titulo": "21/11/26 - 26/02/27 - Exposición \"El poder de la imagen en el Antiguo Régimen\""
  },
@@ -471,7 +471,7 @@
  "19747": {
   "categoria": "Conferencias cursos y jornadas",
   "fin": "20270223T170000",
-  "inicio": "20261214T080000",
+  "inicio": "20261224T080000",
   "lugar": "",
   "titulo": "02-23/02/27 - FUNDECOR: Microcredencial online: «Impulsa tu negocio: SOFT SKILLS». Del 2 al 23 de febrero 2027 — Gratuito. En colaboración con Fundación “la Caixa”"
  },
@@ -660,7 +660,7 @@
  "19796": {
   "categoria": "Exposiciones",
   "fin": "20270125",
-  "inicio": "20261221T100000",
+  "inicio": "20261224T100000",
   "lugar": "Teatro Cómico Principal Córdoba (C/ Ambrosio de Morales)",
   "titulo": "Del 25/11/26 - 24/01/27 - Exposición \"¿Y si fue Gerda? CAPA en el frente de Córdoba: los dos días que cambiaron la historia del fotoperiodismo\""
  },
@@ -977,6 +977,62 @@
   "fin": "20261217T140000",
   "inicio": "20261217T090000",
   "lugar": "Casa de los Mora - Lucena, Calle San Pedro, Lucena, España",
-  "titulo": "17/12/26 - Jornada formativa · Cátedra del Frío UCO Soluciones térmicas avanzadas en el sector agroalimentario"
+  "titulo": "17/12/26 - Jornada formativa · Cátedra del Frío UCO \"Soluciones térmicas avanzadas en el sector agroalimentario\""
+ },
+ "19876": {
+  "categoria": "Eventos culturales",
+  "fin": "20261219T203000",
+  "inicio": "20261219T190000",
+  "lugar": "Centro Cultural Hospital de Santiago, Avenida Cristo Rey, Úbeda, España",
+  "titulo": "19/12/26 - Coro Averroes UCO - Concierto de Navidad-Encuentro de Corales de Ciudades Patrimonio de la Humanidad"
+ },
+ "19877": {
+  "categoria": "Eventos culturales",
+  "fin": "20261220T140000",
+  "inicio": "20261220T123000",
+  "lugar": "Parroquia de San Francisco y San Eulogio, Calle Compás de San Francisco, Córdoba, España",
+  "titulo": "20/12/26 - Concierto de Navidad (Orquesta Plectro de Córdoba)"
+ },
+ "19878": {
+  "categoria": "Cine",
+  "fin": "20261216T200000",
+  "inicio": "20261216T180000",
+  "lugar": "Facultad de Filosofía y Letras, Plaza Cardenal Salazar, Córdoba, España",
+  "titulo": "16/12/26 - Cinefórum \"Blow out\" (Aula de Cine de la UCO)"
+ },
+ "19879": {
+  "categoria": "Cine",
+  "fin": "20261218T200000",
+  "inicio": "20261218T180000",
+  "lugar": "Facultad de Filosofía y Letras, Plaza Cardenal Salazar, Córdoba, España",
+  "titulo": "18/12/26 - Cinefórum \"Algo para recordar\" (Aula de Cine de la UCO)"
+ },
+ "19880": {
+  "categoria": "Eventos culturales",
+  "fin": "20261218T220000",
+  "inicio": "20261218T200000",
+  "lugar": "Teatro Cómico Principal, Calle de Ambrosio de Morales, Córdoba, España",
+  "titulo": "18/12/26 - Aula de Teatro de la UCO: Representación de tres entremeses de Miguel de Cervantes"
+ },
+ "19881": {
+  "categoria": "Exposiciones",
+  "fin": "20270109T140000",
+  "inicio": "20261224T090000",
+  "lugar": "Biblioteca Pública 'Grupo Cántico' de Córdoba, Avenida de América, Córdoba, España",
+  "titulo": "17/12/26 - 09/01/27 - Exposición \"El Universo que aún podemos salvar\""
+ },
+ "19882": {
+  "categoria": "Concursos y premios",
+  "fin": "20261219T140000",
+  "inicio": "20261219T110000",
+  "lugar": "Rectorado de la Universidad de Córdoba, Avenida de Medina Azahara, Córdoba, España",
+  "titulo": "19/12/26 - Final andaluza del certamen \"Las que contarán la ciencia\""
+ },
+ "19883": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20261218T140000",
+  "inicio": "20261218T093000",
+  "lugar": "Campus Rabanales, N-IV, Córdoba, España",
+  "titulo": "18/12/26 - Jornada de presentación de resultados del proyecto \"Gemelos Digitales basados en sistemas predictivos para la gestión del agua de riego en comunidades de regantes (DIGAGRO)\""
  }
 }
