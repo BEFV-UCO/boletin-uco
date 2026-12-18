@@ -1017,7 +1017,7 @@
  "19881": {
   "categoria": "Exposiciones",
   "fin": "20270109T140000",
-  "inicio": "20261224T090000",
+  "inicio": "20261217T090000",
   "lugar": "Biblioteca Pública 'Grupo Cántico' de Córdoba, Avenida de América, Córdoba, España",
   "titulo": "17/12/26 - 09/01/27 - Exposición \"El Universo que aún podemos salvar\""
  },
@@ -1034,5 +1034,26 @@
   "inicio": "20261218T093000",
   "lugar": "Campus Rabanales, N-IV, Córdoba, España",
   "titulo": "18/12/26 - Jornada de presentación de resultados del proyecto \"Gemelos Digitales basados en sistemas predictivos para la gestión del agua de riego en comunidades de regantes (DIGAGRO)\""
+ },
+ "19885": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270118T140000",
+  "inicio": "20270118T110000",
+  "lugar": "Rectorado de la Universidad de Córdoba, Avenida de Medina Azahara, Córdoba, España",
+  "titulo": "18/01/27 - Reunión inicial del Proyecto Europeo INCLUDE: Infrastructure for Needs-based Customised Learning Using Digital technologies in Education"
+ },
+ "19886": {
+  "categoria": "Seminario",
+  "fin": "20270116T140000",
+  "inicio": "20270116T110000",
+  "lugar": "Casa de los Mora - Lucena, Calle San Pedro, Lucena, España",
+  "titulo": "16/01/27 - Patios de Ciencia: \"Sal del cuadro: verdades y mentiras sobre ciencia\""
+ },
+ "19887": {
+  "categoria": "Eventos culturales",
+  "fin": "20261218T235900",
+  "inicio": "20261218T090000",
+  "lugar": "Córdoba, España",
+  "titulo": "18/12/26 - Centro de Documentación Europea de Córdoba: \"Democracia viva: Ciudadanía activa ante los retos del futuro\""
  }
 }
