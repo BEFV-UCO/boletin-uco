@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#221d51">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boletín UCO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Visor del Boletín de Novedades UCO</title>
 <meta name="claude:search" content="Visor de los boletines diarios de noticias de la Universidad de Córdoba, con las novedades de cada día separadas de lo que se repite y agrupadas por tema. Incluye una agenda mensual dividida en actividades culturales y académicas o científicas, y una lista de convocatorias ordenadas por fecha de cierre. Usa los colores corporativos de la UCO: azul, granate y amarillo albero, con títulos en Palatino.">
 <style>
@@ -32,6 +40,10 @@ header nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weigh
 header nav a[aria-current=page]{background:var(--uco);color:#fff}
 header nav a:not([aria-current]):hover{background:var(--soft)}
 .search{flex:1 1 220px;max-width:320px;position:relative}
+.inst{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--uco);background:var(--ocre);color:var(--uco);font-weight:700;cursor:pointer}
+.ios{background:var(--ocre);color:var(--uco);font-size:14px}
+.ios .wrap{display:flex;gap:12px;align-items:center;padding-block:8px}
+.ios p{margin:0;flex:1}.ios button{background:none;border:0;font-size:22px;min-width:44px;min-height:44px;cursor:pointer;color:inherit}
 .search input{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);padding:0 16px 0 40px;font-size:16px;background:var(--soft);color:var(--ink)}
 .search input::placeholder{color:var(--mut)}
 .search svg{position:absolute;left:14px;top:13px}
@@ -40,6 +52,7 @@ header nav a:not([aria-current]):hover{background:var(--soft)}
  <div class="wrap top">
   <a class="brand" href="#boletin"><span><b>Boletín de Novedades</b><small>Universidad de Córdoba · visor del boletín diario</small></span></a>
   <nav aria-label="Secciones"><a href="#boletin" data-v="boletin">Boletín</a><a href="#agenda" data-v="agenda">Agenda</a><a href="#plazos" data-v="plazos">Plazos</a></nav>
+  <button class="inst" id="inst" hidden>Instalar app</button>
   <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar en boletines y agenda" aria-label="Buscar"></label>
  </div>
 </header>
@@ -54,6 +67,7 @@ header nav a:not([aria-current]):hover{background:var(--soft)}
 .tog{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;flex:none;min-height:44px}
 .tog input{width:20px;height:20px;accent-color:var(--ocre)}
 </style>
+<div class="ios" id="ios" hidden><div class="wrap"><p><b>Instala el visor en tu iPhone:</b> pulsa el botón Compartir <span aria-hidden="true">⎋</span> y elige «Añadir a pantalla de inicio».</p><button id="iosx" aria-label="Cerrar">×</button></div></div>
 <div class="days" id="daysbar">
  <div class="wrap"><div class="chips" id="chips" role="group" aria-label="Boletines"></div>
  <label class="tog"><input type="checkbox" id="onlynew" checked> Solo lo nuevo</label></div>
@@ -367,6 +381,16 @@ $('#onlynew').addEventListener('change',e=>{state.onlyNew=e.target.checked;save(
 $('#q').addEventListener('input',e=>{state.q=e.target.value.trim();render()});
 window.addEventListener('hashchange',()=>{state.cats=new Set();state.q='';$('#q').value='';render();scrollTo(0,0)});
 document.addEventListener('keydown',e=>{if(view()!='agenda'||e.target.matches('input'))return;if(e.key=='ArrowLeft'||e.key=='ArrowRight'){const d=new Date(state.ym[0],state.ym[1]+(e.key=='ArrowLeft'?-1:1),1);state.ym=[d.getFullYear(),d.getMonth()];rAg()}});
+
+/* ---------- app instalable ---------- */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let aviso=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;$('#inst').hidden=false});
+$('#inst').addEventListener('click',async()=>{if(!aviso)return;aviso.prompt();await aviso.userChoice.catch(()=>{});aviso=null;$('#inst').hidden=true});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true});
+try{if(!instalada&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&!localStorage.getItem('uco-ios-visto'))$('#ios').hidden=false}catch(e){}
+$('#iosx').addEventListener('click',()=>{$('#ios').hidden=true;try{localStorage.setItem('uco-ios-visto','1')}catch(e){}});
 
 Promise.all([fetch('boletines.json',{cache:'no-cache'}).then(r=>r.json()),fetch('eventos.json',{cache:'no-cache'}).then(r=>r.json())]).then(([bj,ej])=>{
  if(bj.actualizado){const a=new Date(bj.actualizado);$('#act').textContent=`Se actualiza cada día. Última actualización: ${a.getDate()} de ${MES[a.getMonth()]} de ${a.getFullYear()}, ${hm(a)}.`}

@@ -19,6 +19,9 @@ se mira el RSS de la UCO, y la web se regenera cuando aparece un boletín nuevo.
   en su texto.
 - **Buscador** en boletines y agenda.
 - Colores y tipografía del Manual de Identidad de la UCO (2020).
+- **App instalable** en el móvil y el ordenador (PWA): en Android y Chrome aparece el botón
+  «Instalar app»; en iPhone, Compartir → «Añadir a pantalla de inicio». Funciona sin conexión
+  con el último boletín descargado.
 
 ## Cómo funciona
 
@@ -70,6 +73,7 @@ Para cambiar dónde cae una actividad, añade o quita palabras en esas dos lista
 |---|---|
 | `boletines_uco.py` | Descarga boletines y agenda, y genera la web (solo biblioteca estándar de Python). |
 | `plantilla.html` | La web: diseño, vistas y reglas de clasificación. |
+| `web/` | Archivos fijos de la app: manifiesto, *service worker* (`sw.js`) e iconos. |
 | `data/boletines/` | Un JSON por boletín descargado. |
 | `data/agenda.json` | Actividades de la agenda. |
 | `data/estado.json` | Última actualización de la agenda y de la web. |

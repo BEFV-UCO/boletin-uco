@@ -49,6 +49,7 @@ F_AGENDA = RAIZ / "data" / "agenda.json"
 F_ESTADO = RAIZ / "data" / "estado.json"
 HORA_ULTIMA_COMPROBACION = 14  # a partir de esta hora se refresca la agenda aunque no haya boletín
 PLANTILLA = RAIZ / "plantilla.html"
+DIR_WEB = RAIZ / "web"          # archivos fijos de la app: manifiesto, service worker, iconos
 SITIO = RAIZ / "sitio"
 
 DIAS_WEB = 45           # días de boletines que se muestran en la web
@@ -423,6 +424,8 @@ def generar_web(ref: dt.date) -> None:
         shutil.rmtree(SITIO)
     SITIO.mkdir()
     shutil.copy(PLANTILLA, SITIO / "index.html")
+    for f in DIR_WEB.glob("*"):
+        shutil.copy(f, SITIO / f.name)
     (SITIO / "boletines.json").write_text(json.dumps(web_boletines, ensure_ascii=False), "utf-8")
     (SITIO / "eventos.json").write_text(json.dumps(web_eventos, ensure_ascii=False), "utf-8")
     (SITIO / ".nojekyll").write_text("")
