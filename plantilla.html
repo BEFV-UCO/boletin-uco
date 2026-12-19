@@ -231,7 +231,8 @@ const MRX=MES.join('|');
 function deadline(t,ref){
  if(!/plazo|hasta|l[ií]mite|fin |matr[ií]cula|inscripci|solicitud/i.test(t))return null;
  const ds=[];let m;const r1=/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/g;
- while(m=r1.exec(t))ds.push(new Date(y4(m[3]),m[2]-1,+m[1]));
+ // Una fecha muy anterior a la publicación suele ser una errata de año (p. ej. «08/01/2026» publicado en diciembre de 2026)
+ while(m=r1.exec(t)){let d=new Date(y4(m[3]),m[2]-1,+m[1]);if(d<ref-60*864e5)d=new Date(d.getFullYear()+1,d.getMonth(),d.getDate());ds.push(d)}
  const r2=new RegExp(`(\\d{1,2}) de (${MRX})(?: de (\\d{4}))?`,'gi');
  while(m=r2.exec(t)){const mo=MES.indexOf(m[2].toLowerCase());let y=+m[3]||ref.getFullYear();let d=new Date(y,mo,+m[1]);if(!m[3]&&d<ref-60*864e5)d=new Date(y+1,mo,+m[1]);ds.push(d)}
  if(!ds.length)return null;ds.sort((a,b)=>a-b);
@@ -351,7 +352,7 @@ function rPz(){
  const latest=B[0].d;
  const list=I.filter(i=>i.dl).sort((a,b)=>a.dl-b.dl);
  const days=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
- const bands=[['Cierran esta semana',x=>x>=0&&x<=7],['En las próximas semanas',x=>x>7&&x<=45],['Más adelante',x=>x>45],['Cerrados recientemente',x=>x<0]];
+ const bands=[['Cierran esta semana',x=>x>=0&&x<=7],['En las próximas semanas',x=>x>7&&x<=45],['Más adelante',x=>x>45],['Cerrados en los últimos 30 días',x=>x<0&&x>=-30]];
  app.innerHTML=`<section class="pz-head"><div class="wrap"><h1>Plazos abiertos</h1><p>Convocatorias, ayudas, inscripciones y encuestas de los boletines, ordenadas por la fecha de cierre que aparece en su texto. Comprueba siempre la fecha en la convocatoria original.</p></div></section>
  <div class="wrap pz">${bands.map(([n,f])=>{const rows=list.filter(i=>f(days(i.dl)));if(!rows.length)return'';return`<h2>${n}</h2>${rows.map(i=>{const x=days(i.dl);return`<a class="prow${x<0?' past':x<=7?' soon':''}" href="${esc(link(i.u))}" target="_blank" rel="noopener"><span class="dbox">${i.dl.getDate()}<small>${MES[i.dl.getMonth()].slice(0,3)} ${i.dl.getFullYear()!=now.getFullYear()?String(i.dl.getFullYear()).slice(2):''}</small></span><span><span class="t">${esc(i.t)}</span><br><span class="m">${esc(S[i.s])} · en el boletín desde el ${fmt(pd(i.f))}${i.l<latest?' · ya no aparece':''}</span></span><span class="lw"><span class="left">${x<0?`Cerró hace ${-x} d`:x==0?'Cierra hoy':x==1?'Queda 1 día':`Quedan ${x} días`}</span>${x>=0?`<span class="bar"><i style="width:${Math.max(3,100-Math.min(100,x/60*100))}%"></i></span>`:''}</span></a>`}).join('')}`}).join('')}</div>`;
 }
