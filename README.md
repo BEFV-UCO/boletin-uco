@@ -56,8 +56,12 @@ Para cambiar dónde cae una actividad, añade o quita palabras en esas dos lista
 - **Recuperar boletines antiguos:** `python boletines_uco.py --paginas 5` (20 boletines por página).
 - **Probar en local:** `python boletines_uco.py` y abrir `sitio/index.html` con un servidor
   local (`python -m http.server -d sitio`). Con `--sin-red` solo regenera la web.
-- Si una actualización falla (por ejemplo, porque la UCO cambia el formato del boletín),
+- Si la web de la UCO no responde en una comprobación, no se considera un fallo: queda un aviso
+  amarillo en la ejecución y se reintenta a la hora siguiente.
+- Si una actualización falla de verdad (por ejemplo, porque la UCO cambia el formato del boletín),
   GitHub envía un aviso por correo y la web sigue mostrando los últimos datos correctos.
+- Para repetir una actualización, usa *Run workflow* mejor que *Re-run* (aunque ambos funcionan:
+  siempre se parte de los datos más recientes).
   Las pruebas de `tests/` comprueban los lectores antes de cada actualización.
 
 ## Archivos

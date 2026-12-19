@@ -23,12 +23,14 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
+import http.client
 import json
 import os
 import re
 import shutil
 import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -427,6 +429,18 @@ def generar_web(ref: dt.date) -> None:
     print(f"  web: {len(boletines)} boletines, {len(items)} avisos, {len(evs)} actividades")
 
 
+# Fallos de conexión con la UCO (servidor caído o lento): no son errores del programa.
+# En las comprobaciones programadas se avisa y se reintenta a la hora siguiente.
+ERRORES_RED = (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException)
+
+
+def aviso_red(que: str, e: Exception) -> None:
+    msg = f"La web de la UCO no respondió al consultar {que} ({e}). Se reintentará en la próxima comprobación."
+    print(f"  aviso: {msg}", file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning title=UCO sin respuesta::{msg}")
+
+
 def leer_estado() -> dict:
     return json.loads(F_ESTADO.read_text("utf-8")) if F_ESTADO.exists() else {}
 
@@ -461,10 +475,16 @@ def main(argv=None) -> int:
         print("Ya está el boletín de hoy: no se consulta el RSS.")
     else:
         print("Boletines (RSS):")
-        nuevos += boletines_rss(args.rehacer)
+        try:
+            nuevos += boletines_rss(args.rehacer)
+        except ERRORES_RED as e:
+            aviso_red("el RSS de boletines", e)
     if args.paginas or primera_vez:
         print("Boletines (archivo):")
-        nuevos += boletines_archivo(max(args.paginas, 2), args.rehacer)
+        try:
+            nuevos += boletines_archivo(max(args.paginas, 2), args.rehacer)
+        except ERRORES_RED as e:
+            aviso_red("el archivo de boletines", e)
     print(f"  {nuevos} boletines nuevos")
 
     agenda_hoy = estado.get("agenda") == ref.isoformat()
@@ -472,8 +492,12 @@ def main(argv=None) -> int:
         (not agenda_hoy and ahora.hour >= HORA_ULTIMA_COMPROBACION)
     if refrescar_agenda:
         print("Agenda:")
-        actualizar_agenda(ref)
-        estado["agenda"] = ref.isoformat()
+        try:
+            actualizar_agenda(ref)
+            estado["agenda"] = ref.isoformat()
+        except ERRORES_RED as e:
+            aviso_red("la agenda", e)
+            refrescar_agenda = False
 
     cambios = nuevos > 0 or refrescar_agenda
     if cambios:
