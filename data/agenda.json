@@ -1055,5 +1055,26 @@
   "inicio": "20261218T090000",
   "lugar": "Córdoba, España",
   "titulo": "18/12/26 - Centro de Documentación Europea de Córdoba: \"Democracia viva: Ciudadanía activa ante los retos del futuro\""
+ },
+ "19888": {
+  "categoria": "Eventos culturales",
+  "fin": "20270410T140000",
+  "inicio": "20270116T090000",
+  "lugar": "Córdoba, España",
+  "titulo": "16/01 - 10/04/27 - Rutas Literarias \"Córdoba capital del medievo\" (enero - octubre 2027)"
+ },
+ "19889": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270112T210000",
+  "inicio": "20270111T160000",
+  "lugar": "IES Marqués de Comares, Calle Juego de Pelota, Lucena, España",
+  "titulo": "11-12/01/27 - Centro de Desarrollo Territorial de Lucena: Curso \"IA aplicada a la gestión financiera de pymes\""
+ },
+ "19890": {
+  "categoria": "Conferencias cursos y jornadas",
+  "fin": "20270211T210000",
+  "inicio": "20270202T160000",
+  "lugar": "IES Marqués de Comares, Calle Juego de Pelota, Lucena, España",
+  "titulo": "02-11/02/27 - Centro de Desarrollo de Lucena: Curso \"Gestión Administrativa de Recursos Humanos: Aspectos laborales y de Seguridad Social\""
  }
 }
