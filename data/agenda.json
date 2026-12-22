@@ -9,7 +9,7 @@
  "19309": {
   "categoria": "Conferencias cursos y jornadas",
   "fin": "20270406",
-  "inicio": "20261216T100000",
+  "inicio": "20270108T100000",
   "lugar": "",
   "titulo": "18/01-05/04/27 - FUNDECOR: Curso semipresencial: Técnico en implantación de sistemas de producción sin residuos.. Preinscripción disponible"
  },
@@ -121,7 +121,7 @@
  "19586": {
   "categoria": "Conferencias cursos y jornadas",
   "fin": "20270212",
-  "inicio": "20270109T080000",
+  "inicio": "20270111T080000",
   "lugar": "Centro Universitario de Desarrollo Agroalimentario de Los Pedroches",
   "titulo": "14/01 - 11/02/27 - Centro Universitario de Desarrollo Agroalimentario de Los Pedroches: Microcredencial Universitaria en «Tecnología y digitalización en las producciones ganaderas»"
  },
@@ -309,8 +309,8 @@
  },
  "19650": {
   "categoria": "Exposiciones",
-  "fin": "20270104",
-  "inicio": "20261228T090000",
+  "fin": "",
+  "inicio": "20270103T090000",
   "lugar": "Centro UCOCultura (Plaza de la Corredera, 40)",
   "titulo": "Hasta 03/01/27 - UCOCultura: Exposición de la colección de fotografías ganadoras del PBIFCPC"
  },
@@ -331,7 +331,7 @@
  "19706": {
   "categoria": "Exposiciones",
   "fin": "20270227",
-  "inicio": "20261224T110000",
+  "inicio": "20270108T110000",
   "lugar": "",
   "titulo": "21/11/26 - 26/02/27 - Exposición \"El poder de la imagen en el Antiguo Régimen\""
  },
@@ -471,7 +471,7 @@
  "19747": {
   "categoria": "Conferencias cursos y jornadas",
   "fin": "20270223T170000",
-  "inicio": "20261228T080000",
+  "inicio": "20270108T080000",
   "lugar": "",
   "titulo": "02-23/02/27 - FUNDECOR: Microcredencial online: «Impulsa tu negocio: SOFT SKILLS». Del 2 al 23 de febrero 2027 — Gratuito. En colaboración con Fundación “la Caixa”"
  },
@@ -660,7 +660,7 @@
  "19796": {
   "categoria": "Exposiciones",
   "fin": "20270125",
-  "inicio": "20261228T100000",
+  "inicio": "20270108T100000",
   "lugar": "Teatro Cómico Principal Córdoba (C/ Ambrosio de Morales)",
   "titulo": "Del 25/11/26 - 24/01/27 - Exposición \"¿Y si fue Gerda? CAPA en el frente de Córdoba: los dos días que cambiaron la historia del fotoperiodismo\""
  },
